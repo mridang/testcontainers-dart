@@ -9,6 +9,12 @@ import 'package:uuid/uuid.dart';
 
 import 'docker_client.dart';
 
+/// Common base of network handles.
+class NetworkBase {
+  /// Describes the network kind.
+  String describe() => 'network';
+}
+
 /// A Docker user-defined network managed by testcontainers-dart.
 ///
 /// Networks are created lazily via [create] and removed via [remove]. The
