@@ -41,7 +41,7 @@ class NetworkBase {
 ///   });
 /// });
 /// ```
-class Network implements Named {
+class Network {
   /// The unique name assigned to this network.
   ///
   /// Generated as a random UUID v4 to avoid collisions across concurrent test
