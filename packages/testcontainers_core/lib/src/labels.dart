@@ -121,7 +121,7 @@ final String sessionId = const Uuid().v4();
 /// Throws [ArgumentError] if any key in [labels] starts with the reserved
 /// `org.testcontainers` namespace.
 Map<String, String> createLabels(
-  String image,
+  Object image,
   Map<String, String>? labels,
 ) {
   final effective = labels ?? const <String, String>{};
