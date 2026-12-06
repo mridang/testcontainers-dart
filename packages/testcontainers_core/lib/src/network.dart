@@ -37,6 +37,9 @@ class Network {
   final String name;
 
   String? _networkId;
+
+  /// The kind of resource this class manages.
+  static const String kind = 'network';
   final DockerClient _dockerClient;
 
   /// Creates a [Network] with a randomly generated [name].
