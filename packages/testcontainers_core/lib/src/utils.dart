@@ -65,7 +65,7 @@ bool isArm() {
 }
 
 /// Returns `true` when the current platform is macOS.
-bool isMac() => Platform.isMacOS;
+bool isMac({String? host}) => host == null ? Platform.isMacOS : host == 'macos';
 
 /// Returns `true` when the current platform is Linux.
 bool isLinux() => Platform.isLinux;
