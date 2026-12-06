@@ -9,7 +9,7 @@ library;
 
 import 'dart:io';
 
-/// Returns `true` when the current process is running inside a Docker
+/// Returns `true` when this process runs inside a Docker
 /// container.
 ///
 /// Detection strategy: checks for the existence of `/.dockerenv`, which
