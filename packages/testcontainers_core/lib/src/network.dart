@@ -34,7 +34,7 @@ class Network {
   ///
   /// Generated as a random UUID v4 to avoid collisions across concurrent test
   /// runs. The same name is used as the Docker network name.
-  final String name;
+  String name;
 
   String? _networkId;
   final DockerClient _dockerClient;
