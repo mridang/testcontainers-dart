@@ -104,7 +104,7 @@ class Network {
   ///   // attach containers and run test assertions
   /// });
   /// ```
-  static Future<T> use<T>(Future<T> Function(Network) fn) async {
+  Future<T> use<T>(Future<T> Function(Network) fn) async {
     final network = Network();
     await network.create();
     try {
