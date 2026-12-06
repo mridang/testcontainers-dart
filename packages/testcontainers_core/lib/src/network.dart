@@ -16,7 +16,7 @@ abstract interface class Named {
 }
 
 /// Common base of network handles.
-class NetworkBase {
+abstract class NetworkBase {
   /// Describes the network kind.
   String describe() => 'network';
 }
