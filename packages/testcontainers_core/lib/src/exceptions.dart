@@ -28,7 +28,7 @@ class ContainerStartException implements Exception {
   final String message;
 
   /// Creates a [ContainerStartException] with the given [message].
-  const ContainerStartException(this.message, [this.hint]);
+  const ContainerStartException(this.message, {this.hint});
 
   /// Optional extra detail.
   final String? hint;
