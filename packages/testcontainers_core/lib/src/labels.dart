@@ -87,6 +87,9 @@ String _readTcVersion() {
 /// The language binding identifier placed in [labelLang].
 const String labelLangValue = 'dart';
 
+/// Marks resources created by a breaking-change spike.
+const String labelSpike = 'org.testcontainers.spike';
+
 /// A UUID that is unique to the current Dart process.
 ///
 /// Created once at module initialisation and reused for every container,
