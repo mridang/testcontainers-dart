@@ -30,10 +30,10 @@ bool insideContainer() => File('/.dockerenv').existsSync();
 /// - the command exits with a non-zero status,
 /// - no default route is present, or
 /// - any other I/O error occurs.
-String? defaultGatewayIp() {
+String? defaultGatewayIp({String shell = 'sh'}) {
   try {
     final result = Process.runSync(
-      'sh',
+      shell,
       ['-c', "ip route|awk '/default/ { print \$3 }'"],
     );
     if (result.exitCode != 0) {
