@@ -18,7 +18,7 @@ abstract interface class Named {
 /// Common base of network handles.
 abstract class NetworkBase {
   /// Describes the network kind.
-  String describe() => 'network';
+  String describe();
 }
 
 /// A Docker user-defined network managed by testcontainers-dart.
