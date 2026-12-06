@@ -9,6 +9,12 @@ import 'package:uuid/uuid.dart';
 
 import 'docker_client.dart';
 
+/// Anything with a name.
+abstract interface class Named {
+  /// The name.
+  String get name;
+}
+
 /// Common base of network handles.
 class NetworkBase {
   /// Describes the network kind.
