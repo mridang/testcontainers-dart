@@ -70,7 +70,8 @@ enum ConnectionMode {
   ///
   /// Ports **are** remapped. This is the default mode when the test process
   /// is running directly on the host machine.
-  dockerHost;
+  dockerHost,
+  loopback;
 
   /// Returns `true` when this connection mode requires the Docker-assigned
   /// ephemeral host port rather than the container's internal port number.
