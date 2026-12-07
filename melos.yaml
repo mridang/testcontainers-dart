@@ -42,5 +42,15 @@ scripts:
     exec: dart format .
     description: Apply formatting.
   doc:
-    exec: dart doc 2>&1
-    description: Generate API documentation.
+    run: melos run doc:testcontainers_core && melos run doc:testcontainers_compose
+    description: Generate API documentation for every package into build/docs.
+  doc:testcontainers_core:
+    exec: dart doc --validate-links --output ../../build/docs/testcontainers_core 2>&1
+    packageFilters:
+      scope: testcontainers_core
+    description: Generate API documentation for testcontainers_core.
+  doc:testcontainers_compose:
+    exec: dart doc --validate-links --output ../../build/docs/testcontainers_compose 2>&1
+    packageFilters:
+      scope: testcontainers_compose
+    description: Generate API documentation for testcontainers_compose.
