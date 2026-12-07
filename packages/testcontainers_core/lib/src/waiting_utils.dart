@@ -171,7 +171,7 @@ abstract class WaitStrategy {
   ///   per-interval cadence without busy-waiting).
   /// - [TimeoutException] and [SocketException] are always treated as
   ///   transient. Additional types can be added via [transientExceptions].
-  /// - A `_StopIteration` thrown inside [check] causes polling to stop
+  /// - A [StopIteration] thrown inside [check] causes polling to stop
   ///   immediately and returns `false` (used by
   ///   [ContainerStatusWaitStrategy]).
   /// - Returns `true` as soon as [check] returns `true`.
@@ -198,7 +198,7 @@ abstract class WaitStrategy {
         if (await check()) {
           return true;
         }
-      } on _StopIteration {
+      } on StopIteration {
         return false;
       } catch (e) {
         final isTransient = allTransient.any((t) => _isTransient(e, t));
@@ -232,16 +232,21 @@ abstract class WaitStrategy {
   }
 }
 
-/// Internal sentinel exception used to break out of the [WaitStrategy.poll]
-/// loop early when the container has moved into a terminal state.
+/// Sentinel exception used to break out of the [WaitStrategy.poll] loop early
+/// when the container has moved into a terminal state.
 ///
-/// Throw via [throwStopIteration] inside a [WaitStrategy.poll] check callback.
-class _StopIteration implements Exception {}
+/// Throw it via [throwStopIteration] inside a [WaitStrategy.poll] check
+/// callback. Custom [WaitStrategy] implementations can name this type, for
+/// example to let it pass through their own `catch` clauses.
+class StopIteration implements Exception {
+  /// Creates a [StopIteration] sentinel.
+  const StopIteration();
+}
 
-/// Throws [_StopIteration] to signal that the poll loop should stop
+/// Throws [StopIteration] to signal that the poll loop should stop
 /// immediately without waiting for the timeout.
 ///
 /// Used by [ContainerStatusWaitStrategy] when the container enters an
 /// unexpected state (e.g. `'exited'` or `'dead'`) from which it cannot
 /// recover.
-void throwStopIteration() => throw _StopIteration();
+void throwStopIteration() => throw const StopIteration();
