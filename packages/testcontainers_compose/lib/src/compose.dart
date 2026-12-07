@@ -262,7 +262,7 @@ class ComposeContainer implements WaitStrategyTarget {
   /// Parameters:
   /// - [byPort] — filter by [PublishedPortModel.targetPort].
   /// - [byHost] — filter by [PublishedPortModel.url].
-  /// - [preferIpVersion] — filter by IP version. Default: [IpVersion.ipv4].
+  /// - [preferIpVersion] — filter by IP version. Default: `IpVersion.ipv4`.
   ///
   /// Throws [NoSuchPortExposed] when no matching publisher is found or when
   /// more than one publisher matches (ambiguous result).

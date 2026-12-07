@@ -38,7 +38,7 @@ await DockerContainer.use(
       .withExposedPorts([6379])
       .waitingFor(LogMessageWaitStrategy(r'Ready to accept connections')),
   (container) async {
-    final host = await container.host;
+    final host = await container.containerHostIp();
     final port = await container.exposedPort(6379);
     // connect to redis on host:port
   },

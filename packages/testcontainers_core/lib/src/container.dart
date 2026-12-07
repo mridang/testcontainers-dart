@@ -707,6 +707,11 @@ class DockerContainer implements WaitStrategyTarget {
 /// - [getInstance] — create or return the existing singleton.
 /// - [deleteInstance] — close the Ryuk socket and remove the Ryuk container
 ///   (used in tests that need a clean slate).
+///
+/// This class is an implementation detail of [DockerContainer.start] and is
+/// not part of the supported public API. It is still exported for
+/// compatibility, but it may be hidden in a future major release, so do not
+/// depend on it.
 class Reaper {
   static DockerContainer? _container;
   static RawSocket? _socket;
@@ -732,6 +737,7 @@ class Reaper {
   ///
   /// Resets the singleton so that [getInstance] will create a fresh instance
   /// on the next call. Used in test teardown to isolate test sessions.
+  @visibleForTesting
   static Future<void> deleteInstance() async {
     _initFuture = null;
     final socket = _socket;
