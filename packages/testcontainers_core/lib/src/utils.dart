@@ -70,6 +70,12 @@ bool isMac() => Platform.isMacOS;
 /// Returns `true` when the current platform is Linux.
 bool isLinux() => Platform.isLinux;
 
+/// Returns `true` when the current platform is not Windows.
+///
+/// Covers macOS, Linux and other POSIX-style hosts, where Docker listens on a
+/// Unix socket.
+bool isPosix() => !Platform.isWindows;
+
 /// Returns the Docker container ID of the current process, or `null`.
 ///
 /// Reads `/proc/self/cgroup` and looks for lines whose cgroup path starts with
