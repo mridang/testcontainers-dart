@@ -56,14 +56,7 @@ class ComparableVersion implements Comparable<ComparableVersion> {
     if (parts.length != 3) {
       throw FormatException('Invalid version string: $version');
     }
-    final nums = <int>[];
-    for (final part in parts) {
-      final n = int.tryParse(part);
-      if (n == null) {
-        throw FormatException('Invalid version string: $version');
-      }
-      nums.add(n);
-    }
+    final nums = [for (final part in parts) _parseVersionPart(part, version)];
     return ComparableVersion._(version, nums[0], nums[1], nums[2]);
   }
 
@@ -158,4 +151,15 @@ class ComparableVersion implements Comparable<ComparableVersion> {
   /// Round-trips correctly: `ComparableVersion('1.2.3').toString() == '1.2.3'`.
   @override
   String toString() => _original;
+}
+
+/// Parses one dot-separated [part] of [version] into a non-negative integer.
+///
+/// Throws [FormatException] when [part] is not an integer.
+int _parseVersionPart(String part, String version) {
+  final n = int.tryParse(part);
+  if (n == null) {
+    throw FormatException('Invalid version string: $version');
+  }
+  return n;
 }
