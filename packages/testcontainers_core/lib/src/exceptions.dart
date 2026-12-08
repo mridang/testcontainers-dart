@@ -49,7 +49,7 @@ class ContainerStartException implements Exception {
 /// }
 /// ```
 @immutable
-class ContainerConnectException implements Exception {
+final class ContainerConnectException implements Exception {
   /// Human-readable description of why the connection could not be established.
   final String message;
 
