@@ -39,12 +39,13 @@ class Network {
   String? _networkId;
   final DockerClient _dockerClient;
 
-  /// Creates a [Network] with a randomly generated [name].
+  /// Creates a [Network] named [name], or with a randomly generated name when
+  /// [name] is omitted.
   ///
   /// An optional [dockerClient] can be injected for testing; the default
   /// instance reads connection settings from the environment.
-  Network({DockerClient? dockerClient})
-      : name = const Uuid().v4(),
+  Network({DockerClient? dockerClient, String? name})
+      : name = name ?? const Uuid().v4(),
         _dockerClient = dockerClient ?? DockerClient();
 
   /// The Docker-assigned network ID, or `null` before [create] is called.
