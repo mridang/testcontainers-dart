@@ -139,18 +139,18 @@ class ComparableVersion implements Comparable<ComparableVersion> {
     return false;
   }
 
+  /// Returns the canonical version string, e.g. `'1.2.3'`.
+  ///
+  /// Round-trips correctly: `ComparableVersion('1.2.3').toString() == '1.2.3'`.
+  @override
+  String toString() => _original;
+
   /// Returns a hash code consistent with [operator ==].
   ///
   /// Two [ComparableVersion] instances that compare as equal always return the
   /// same hash code. The hash is derived from [major], [minor], and [patch].
   @override
   int get hashCode => Object.hash(major, minor, patch);
-
-  /// Returns the canonical version string, e.g. `'1.2.3'`.
-  ///
-  /// Round-trips correctly: `ComparableVersion('1.2.3').toString() == '1.2.3'`.
-  @override
-  String toString() => _original;
 }
 
 /// Parses one dot-separated [part] of [version] into a non-negative integer.
