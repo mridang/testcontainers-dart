@@ -14,10 +14,10 @@ void main() {
     });
   });
 
-  group('isMac / isLinux / isWindows', () {
-    test('exactly one platform flag is true', () {
-      final flags = [isMac(), isLinux(), isWindows()];
-      expect(flags.where((f) => f).length, equals(1));
+  group('isMac / isLinux', () {
+    test('at most one platform flag is true', () {
+      final flags = [isMac(), isLinux()];
+      expect(flags.where((f) => f).length, lessThanOrEqualTo(1));
     });
 
     test('isMac matches Platform.isMacOS', () {
@@ -26,10 +26,6 @@ void main() {
 
     test('isLinux matches Platform.isLinux', () {
       expect(isLinux(), equals(Platform.isLinux));
-    });
-
-    test('isWindows matches Platform.isWindows', () {
-      expect(isWindows(), equals(Platform.isWindows));
     });
   });
 

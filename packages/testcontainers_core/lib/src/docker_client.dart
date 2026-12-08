@@ -907,7 +907,7 @@ class DockerClient {
           rawHost.startsWith('https://')) {
         final uri = Uri.parse(rawHost);
         final h = uri.host;
-        if (h.isEmpty || (h == 'localnpipe' && isWindows())) {
+        if (h.isEmpty || (h == 'localnpipe' && Platform.isWindows)) {
           return 'localhost';
         }
         return h;
