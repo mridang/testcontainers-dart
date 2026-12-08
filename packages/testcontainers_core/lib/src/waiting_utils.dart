@@ -78,6 +78,12 @@ abstract interface class WaitStrategyTarget {
   /// Typical values: `'running'`, `'created'`, `'exited'`, `'paused'`,
   /// `'restarting'`, `'dead'`, `'not_started'`, `'unknown'`.
   String get status;
+
+  /// Returns `true` when the container is in the `'running'` state.
+  ///
+  /// Implementations answer from the cached [status] unless they can refresh
+  /// it from the Docker daemon.
+  Future<bool> isRunning();
 }
 
 /// Abstract base class for all wait strategies.

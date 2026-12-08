@@ -379,6 +379,10 @@ class ComposeContainer implements WaitStrategyTarget {
   @override
   String get status => state ?? 'unknown';
 
+  /// Returns `true` when the service reports the `'running'` state.
+  @override
+  Future<bool> isRunning() async => status == 'running';
+
   /// Returns the full Docker inspect information for this container.
   ///
   /// The result is lazily loaded and cached. Returns `null` when the parent

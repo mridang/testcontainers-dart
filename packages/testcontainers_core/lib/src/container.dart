@@ -487,6 +487,10 @@ class DockerContainer implements WaitStrategyTarget {
   @override
   String get status => _cachedStatus;
 
+  /// Returns `true` when the container's cached status is `'running'`.
+  @override
+  Future<bool> isRunning() async => status == 'running';
+
   /// Runs [command] inside the running container and returns its result.
   ///
   /// Returns `(exitCode, combinedOutputBytes)`.
