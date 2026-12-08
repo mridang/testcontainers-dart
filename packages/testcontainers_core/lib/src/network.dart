@@ -50,13 +50,12 @@ class Network {
   /// The Docker-assigned network ID, or `null` before [create] is called.
   String? get id => _networkId;
 
-  /// Creates the Docker network and returns `this`.
+  /// Creates the Docker network.
   ///
   /// Must be called before passing the network to any container. Stores the
   /// Docker-assigned [id] for use in subsequent [connect] and [remove] calls.
-  Future<Network> create() async {
+  Future<void> create() async {
     _networkId = await _dockerClient.createNetwork(name);
-    return this;
   }
 
   /// Removes the Docker network.
