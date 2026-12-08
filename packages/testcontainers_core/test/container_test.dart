@@ -218,7 +218,8 @@ void main() {
     });
 
     test('withTmpfsMount adds path without size', () {
-      final c = DockerContainer('alpine').withTmpfsMount('/tmp/ramdisk');
+      final c =
+          DockerContainer('alpine').withTmpfsMount('/tmp/ramdisk', size: null);
       expect(c.tmpfs.containsKey('/tmp/ramdisk'), isTrue);
       expect(c.tmpfs['/tmp/ramdisk'], isEmpty);
     });
@@ -229,7 +230,7 @@ void main() {
     });
 
     test('tmpfs getter is unmodifiable', () {
-      final c = DockerContainer('alpine').withTmpfsMount('/tmp');
+      final c = DockerContainer('alpine').withTmpfsMount('/tmp', size: null);
       expect(
         () => c.tmpfs['/extra'] = '',
         throwsUnsupportedError,
@@ -238,7 +239,7 @@ void main() {
 
     test('multiple withTmpfsMount calls accumulate distinct paths', () {
       final c = DockerContainer('alpine')
-          .withTmpfsMount('/tmp/a')
+          .withTmpfsMount('/tmp/a', size: null)
           .withTmpfsMount('/tmp/b', size: '32m');
       expect(c.tmpfs.length, equals(2));
       expect(c.tmpfs['/tmp/a'], isEmpty);
@@ -247,7 +248,7 @@ void main() {
 
     test('withTmpfsMount overwrites existing path on duplicate call', () {
       final c = DockerContainer('alpine')
-          .withTmpfsMount('/run')
+          .withTmpfsMount('/run', size: null)
           .withTmpfsMount('/run', size: '128m');
       expect(c.tmpfs.length, equals(1));
       expect(c.tmpfs['/run'], equals('128m'));

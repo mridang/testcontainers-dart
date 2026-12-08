@@ -268,11 +268,14 @@ class DockerContainer implements WaitStrategyTarget {
 
   /// Adds a tmpfs mount at [containerPath].
   ///
-  /// [size] is an optional size string in the Docker format (e.g. `'64m'`).
-  /// An empty string means no size limit.
+  /// [size] is a size string in the Docker format (e.g. `'64m'`), or `null`
+  /// for no size limit.
   ///
   /// Returns `this` for chaining.
-  DockerContainer withTmpfsMount(String containerPath, {String? size}) {
+  DockerContainer withTmpfsMount(
+    String containerPath, {
+    required String? size,
+  }) {
     _tmpfs[containerPath] = size ?? '';
     return this;
   }
