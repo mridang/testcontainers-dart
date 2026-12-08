@@ -238,7 +238,7 @@ abstract class WaitStrategy {
 /// Throw it via [throwStopIteration] inside a [WaitStrategy.poll] check
 /// callback. Custom [WaitStrategy] implementations can name this type, for
 /// example to let it pass through their own `catch` clauses.
-class StopIteration implements Exception {
+final class StopIteration implements Exception {
   /// Creates a [StopIteration] sentinel.
   const StopIteration();
 }
