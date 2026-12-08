@@ -67,7 +67,8 @@ bool isArm() {
 /// Returns `true` when the current platform is macOS.
 bool isMac() => Platform.isMacOS;
 
-/// Returns `true` when the current platform is Linux.
+/// Returns `true` when the current platform is Linux, including Linux-based CI
+/// runners where the Docker daemon is usually reached through a Unix socket.
 bool isLinux() => Platform.isLinux;
 
 /// Returns `true` when the current platform is not Windows.
