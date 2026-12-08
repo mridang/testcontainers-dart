@@ -262,12 +262,12 @@ void main() {
 
     test('withNetworkAliases sets aliases', () {
       final c =
-          DockerContainer('alpine').withNetworkAliases(['alias1', 'alias2']);
+          DockerContainer('alpine').withNetworkAliases({'alias1', 'alias2'});
       expect(c.networkAliases, equals(['alias1', 'alias2']));
     });
 
     test('networkAliases getter is unmodifiable', () {
-      final c = DockerContainer('alpine').withNetworkAliases(['a']);
+      final c = DockerContainer('alpine').withNetworkAliases({'a'});
       expect(
         () => c.networkAliases!.add('b'),
         throwsUnsupportedError,
@@ -281,7 +281,7 @@ void main() {
 
     test('withNetworkAliases with empty list yields empty (not null) list', () {
       // Passing an empty aliases list should store an empty list, not null.
-      final c = DockerContainer('alpine').withNetworkAliases([]);
+      final c = DockerContainer('alpine').withNetworkAliases({});
       expect(c.networkAliases, isNotNull);
       expect(c.networkAliases, isEmpty);
     });

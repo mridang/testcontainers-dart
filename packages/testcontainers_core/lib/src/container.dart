@@ -224,7 +224,7 @@ class DockerContainer implements WaitStrategyTarget {
   /// Sets DNS aliases for the container on its [network].
   ///
   /// Returns `this` for chaining.
-  DockerContainer withNetworkAliases(List<String> aliases) {
+  DockerContainer withNetworkAliases(Set<String> aliases) {
     _networkAliases = List.of(aliases);
     return this;
   }

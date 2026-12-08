@@ -20,7 +20,7 @@ import 'docker_client.dart';
 /// await Network.use((network) async {
 ///   final db = DockerContainer('postgres:16')
 ///     ..withNetwork(network)
-///     ..withNetworkAliases(['db']);
+///     ..withNetworkAliases({'db'});
 ///   final app = DockerContainer('myapp:latest')
 ///     ..withNetwork(network);
 ///   // db is reachable from app at hostname 'db'
