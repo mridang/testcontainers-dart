@@ -111,3 +111,18 @@ class NoSuchPortExposed implements Exception {
   @override
   String toString() => 'NoSuchPortExposed: $message';
 }
+
+/// Thrown when a container does not become ready within its wait timeout.
+///
+/// The [message] describes the wait strategy that gave up and how long it
+/// waited, so the failing test output names the container that stalled.
+class ContainerWaitTimeout implements Exception {
+  /// Human-readable description of the timeout.
+  final String message;
+
+  /// Creates a [ContainerWaitTimeout] with the given [message].
+  const ContainerWaitTimeout(this.message);
+
+  @override
+  String toString() => 'ContainerWaitTimeout: $message';
+}
