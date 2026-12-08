@@ -154,7 +154,7 @@ class ContainerState {
 
 /// The platform (OS and architecture) of a container image.
 @immutable
-class ContainerPlatform {
+class ContainerPlatformInfo {
   /// CPU architecture string, e.g. `'amd64'` or `'arm64'`.
   final String? architecture;
 
@@ -164,12 +164,12 @@ class ContainerPlatform {
   /// Architecture variant, e.g. `'v8'` for ARMv8.
   final String? variant;
 
-  /// Creates a [ContainerPlatform] with the given fields.
-  const ContainerPlatform({this.architecture, this.os, this.variant});
+  /// Creates a [ContainerPlatformInfo] with the given fields.
+  const ContainerPlatformInfo({this.architecture, this.os, this.variant});
 
-  /// Deserialises a [ContainerPlatform] from Docker's JSON representation.
-  factory ContainerPlatform.fromJson(Map<String, dynamic> json) =>
-      ContainerPlatform(
+  /// Deserialises a [ContainerPlatformInfo] from Docker's JSON representation.
+  factory ContainerPlatformInfo.fromJson(Map<String, dynamic> json) =>
+      ContainerPlatformInfo(
         architecture: json['architecture'] as String?,
         os: json['os'] as String?,
         variant: json['variant'] as String?,
@@ -198,7 +198,7 @@ class ContainerImageManifestDescriptor {
   final Object? data;
 
   /// Platform information for multi-arch images.
-  final ContainerPlatform? platform;
+  final ContainerPlatformInfo? platform;
 
   /// OCI artifact type string, if applicable.
   final String? artifactType;
@@ -229,7 +229,7 @@ class ContainerImageManifestDescriptor {
           ?.cast<String, String>(),
       data: json['data'],
       platform: platformData != null
-          ? ContainerPlatform.fromJson(platformData)
+          ? ContainerPlatformInfo.fromJson(platformData)
           : null,
       artifactType: json['artifactType'] as String?,
     );

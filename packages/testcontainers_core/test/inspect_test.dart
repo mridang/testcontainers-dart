@@ -1117,9 +1117,9 @@ void main() {
     });
   });
 
-  group('ContainerPlatform', () {
+  group('ContainerPlatformInfo', () {
     test('fromJson parses architecture, os, and variant', () {
-      final platform = ContainerPlatform.fromJson({
+      final platform = ContainerPlatformInfo.fromJson({
         'architecture': 'amd64',
         'os': 'linux',
         'variant': '',
@@ -1130,7 +1130,7 @@ void main() {
     });
 
     test('fromJson tolerates missing fields', () {
-      final platform = ContainerPlatform.fromJson({});
+      final platform = ContainerPlatformInfo.fromJson({});
       expect(platform.architecture, isNull);
       expect(platform.os, isNull);
       expect(platform.variant, isNull);
