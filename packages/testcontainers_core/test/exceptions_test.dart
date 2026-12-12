@@ -45,22 +45,22 @@ void main() {
     });
   });
 
-  group('ContainerIsNotRunning', () {
+  group('ContainerNotRunning', () {
     test('has correct message and toString', () {
-      const e = ContainerIsNotRunning('not running');
+      const e = ContainerNotRunning('not running');
       expect(e.message, equals('not running'));
-      expect(e.toString(), contains('ContainerIsNotRunning'));
+      expect(e.toString(), contains('ContainerNotRunning'));
       expect(e.toString(), contains('not running'));
     });
 
     test('implements Exception', () {
-      expect(const ContainerIsNotRunning('x'), isA<Exception>());
+      expect(const ContainerNotRunning('x'), isA<Exception>());
     });
 
     test('can be thrown and caught as Exception', () {
       expect(
-        () => throw const ContainerIsNotRunning('dead'),
-        throwsA(isA<ContainerIsNotRunning>()),
+        () => throw const ContainerNotRunning('dead'),
+        throwsA(isA<ContainerNotRunning>()),
       );
     });
   });
@@ -97,9 +97,9 @@ void main() {
       expect(e.toString(), equals('ContainerConnectException: oops'));
     });
 
-    test('ContainerIsNotRunning toString has exact format', () {
-      const e = ContainerIsNotRunning('dead');
-      expect(e.toString(), equals('ContainerIsNotRunning: dead'));
+    test('ContainerNotRunning toString has exact format', () {
+      const e = ContainerNotRunning('dead');
+      expect(e.toString(), equals('ContainerNotRunning: dead'));
     });
 
     test('NoSuchPortExposed toString has exact format', () {
@@ -118,7 +118,7 @@ void main() {
 
       throwAndCatchAsException(const ContainerStartException('a'));
       throwAndCatchAsException(const ContainerConnectException('b'));
-      throwAndCatchAsException(const ContainerIsNotRunning('c'));
+      throwAndCatchAsException(const ContainerNotRunning('c'));
       throwAndCatchAsException(const NoSuchPortExposed('d'));
     });
   });
@@ -131,17 +131,17 @@ void main() {
       );
     });
 
-    test('ContainerIsNotRunning is NOT a ContainerStartException', () {
+    test('ContainerNotRunning is NOT a ContainerStartException', () {
       expect(
-        const ContainerIsNotRunning('x'),
+        const ContainerNotRunning('x'),
         isNot(isA<ContainerStartException>()),
       );
     });
 
-    test('NoSuchPortExposed is NOT a ContainerIsNotRunning', () {
+    test('NoSuchPortExposed is NOT a ContainerNotRunning', () {
       expect(
         const NoSuchPortExposed('x'),
-        isNot(isA<ContainerIsNotRunning>()),
+        isNot(isA<ContainerNotRunning>()),
       );
     });
 
@@ -150,7 +150,7 @@ void main() {
       final exceptions = [
         const ContainerStartException('a'),
         const ContainerConnectException('b'),
-        const ContainerIsNotRunning('c'),
+        const ContainerNotRunning('c'),
         const NoSuchPortExposed('d'),
       ];
       // Each is uniquely typed; no two share the same runtimeType.

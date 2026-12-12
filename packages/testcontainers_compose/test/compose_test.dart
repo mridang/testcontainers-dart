@@ -700,9 +700,9 @@ void main() {
     );
 
     test(
-      'IpVersion enum has ipv4 and ipv6 values',
+      'IpFamily enum has ipv4 and ipv6 values',
       () {
-        expect(IpVersion.values, containsAll([IpVersion.ipv4, IpVersion.ipv6]));
+        expect(IpFamily.values, containsAll([IpFamily.ipv4, IpFamily.ipv6]));
       },
       tags: ['unit'],
     );
@@ -730,7 +730,7 @@ void main() {
         );
         final pub = container.publisher(
           byPort: 80,
-          preferIpVersion: IpVersion.ipv6,
+          preferIpVersion: IpFamily.ipv6,
         );
         expect(pub.publishedPort, equals(32770));
       },
@@ -802,7 +802,7 @@ void main() {
         expect(
           () => container.publisher(
             byPort: 80,
-            preferIpVersion: IpVersion.ipv6,
+            preferIpVersion: IpFamily.ipv6,
           ),
           throwsA(isA<NoSuchPortExposed>()),
         );
@@ -1072,9 +1072,9 @@ void main() {
     );
 
     test(
-      'IpVersion.values has exactly two entries',
+      'IpFamily.values has exactly two entries',
       () {
-        expect(IpVersion.values, hasLength(2));
+        expect(IpFamily.values, hasLength(2));
       },
       tags: ['unit'],
     );
@@ -1460,11 +1460,11 @@ void main() {
 
         expect(
           () => dcA.container('alpine2'),
-          throwsA(isA<ContainerIsNotRunning>()),
+          throwsA(isA<ContainerNotRunning>()),
         );
         expect(
           () => dcB.container('alpine2'),
-          throwsA(isA<ContainerIsNotRunning>()),
+          throwsA(isA<ContainerNotRunning>()),
         );
 
         await dcB.start();
@@ -1481,11 +1481,11 @@ void main() {
 
         expect(
           () => dcA.container('alpine1'),
-          throwsA(isA<ContainerIsNotRunning>()),
+          throwsA(isA<ContainerNotRunning>()),
         );
         expect(
           () => dcB.container('alpine1'),
-          throwsA(isA<ContainerIsNotRunning>()),
+          throwsA(isA<ContainerNotRunning>()),
         );
 
         dcB.stop();
@@ -1524,7 +1524,7 @@ void main() {
 
           expect(
             () => basic.container('alpine'),
-            throwsA(isA<ContainerIsNotRunning>()),
+            throwsA(isA<ContainerNotRunning>()),
           );
 
           final stopped = basic.container('alpine', true);
@@ -1629,7 +1629,7 @@ void main() {
         await DockerCompose.use(multiple, (dc) async {
           expect(
             () => dc.container(),
-            throwsA(isA<ContainerIsNotRunning>()),
+            throwsA(isA<ContainerNotRunning>()),
           );
 
           dc.container('alpine');
@@ -1655,7 +1655,7 @@ void main() {
           try {
             dc.container('alpine').publisher(
                   byPort: 81,
-                  preferIpVersion: IpVersion.ipv6,
+                  preferIpVersion: IpFamily.ipv6,
                 );
           } catch (_) {}
 
@@ -1829,7 +1829,7 @@ void main() {
             for (final service in notRunning) {
               expect(
                 () => dc.container(service),
-                throwsA(isA<ContainerIsNotRunning>()),
+                throwsA(isA<ContainerNotRunning>()),
               );
             }
           });

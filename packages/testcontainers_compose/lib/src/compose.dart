@@ -59,10 +59,10 @@ List<T>? _unmodifiableOrNull<T>(List<T>? list) =>
 /// ```dart
 /// final pub = container.publisher(
 ///   byPort: 8080,
-///   preferIpVersion: IpVersion.ipv6,
+///   preferIpVersion: IpFamily.ipv6,
 /// );
 /// ```
-enum IpVersion {
+enum IpFamily {
   /// Prefer IPv4 addresses (`A` records).
   ipv4,
 
@@ -251,9 +251,9 @@ class ComposeContainer implements WaitStrategyTarget {
   /// version preference.
   ///
   /// IPv6 detection: a URL containing `':'` is assumed to be an IPv6 address.
-  static bool _matchesProtocol(IpVersion prefer, PublishedPortModel r) {
+  static bool _matchesProtocol(IpFamily prefer, PublishedPortModel r) {
     final rUrl = r.url;
-    return (rUrl != null && rUrl.contains(':')) == (prefer == IpVersion.ipv6);
+    return (rUrl != null && rUrl.contains(':')) == (prefer == IpFamily.ipv6);
   }
 
   /// Finds and returns the single [PublishedPortModel] matching the given
@@ -262,14 +262,14 @@ class ComposeContainer implements WaitStrategyTarget {
   /// Parameters:
   /// - [byPort] — filter by [PublishedPortModel.targetPort].
   /// - [byHost] — filter by [PublishedPortModel.url].
-  /// - [preferIpVersion] — filter by IP version. Default: `IpVersion.ipv4`.
+  /// - [preferIpVersion] — filter by IP version. Default: `IpFamily.ipv4`.
   ///
   /// Throws [NoSuchPortExposed] when no matching publisher is found or when
   /// more than one publisher matches (ambiguous result).
   PublishedPortModel publisher({
     int? byPort,
     String? byHost,
-    IpVersion preferIpVersion = IpVersion.ipv4,
+    IpFamily preferIpVersion = IpFamily.ipv4,
   }) {
     var remaining =
         publishers.where((r) => _matchesProtocol(preferIpVersion, r)).toList();
@@ -730,7 +730,7 @@ class DockerCompose {
   ///   there must be exactly one container running in the stack.
   /// - [includeAll] — include stopped containers in the search.
   ///
-  /// Throws [ContainerIsNotRunning] when:
+  /// Throws [ContainerNotRunning] when:
   /// - [serviceName] is `null` and the stack does not have exactly one
   ///   container.
   /// - [serviceName] is given but no matching container is found.
@@ -742,7 +742,7 @@ class DockerCompose {
       final all = containers(includeAll: includeAll);
       return _getOnlyElementOrRaise(
         all,
-        () => ContainerIsNotRunning(
+        () => ContainerNotRunning(
           'get_container failed because no service_name given '
           'and there is not exactly 1 container (but ${all.length})',
         ),
@@ -756,7 +756,7 @@ class DockerCompose {
         .toList();
 
     if (matching.isEmpty) {
-      throw ContainerIsNotRunning(
+      throw ContainerNotRunning(
         '$serviceName is not running in the compose context',
       );
     }

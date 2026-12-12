@@ -71,20 +71,20 @@ class ContainerConnectException implements Exception {
 /// ```dart
 /// try {
 ///   final c = compose.container('web');
-/// } on ContainerIsNotRunning catch (e) {
+/// } on ContainerNotRunning catch (e) {
 ///   print(e.message);
 /// }
 /// ```
 @immutable
-class ContainerIsNotRunning implements Exception {
+class ContainerNotRunning implements Exception {
   /// Human-readable description of which container is not running and why.
   final String message;
 
-  /// Creates a [ContainerIsNotRunning] with the given [message].
-  const ContainerIsNotRunning(this.message);
+  /// Creates a [ContainerNotRunning] with the given [message].
+  const ContainerNotRunning(this.message);
 
   @override
-  String toString() => 'ContainerIsNotRunning: $message';
+  String toString() => 'ContainerNotRunning: $message';
 }
 
 /// Thrown when a requested port is not exposed by the container.
