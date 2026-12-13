@@ -75,6 +75,5 @@ jobs:
       - name: Check for breaking changes
         uses: mridang/action-breaking-changes@v1
         with:
-          language: dart
           path: ${{ matrix.package }}
           source-root: packages/${{ matrix.package }}
