@@ -33,7 +33,7 @@ const String labelSessionId = 'org.testcontainers.session-id';
 /// Label key carrying the testcontainers library version.
 ///
 /// The value is [tcVersion].
-const String labelVersion = 'org.testcontainers.version';
+const String labelVersion = 'org.testcontainers.release';
 
 /// Label key identifying the language binding.
 ///

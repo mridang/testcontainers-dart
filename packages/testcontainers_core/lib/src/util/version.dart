@@ -26,7 +26,7 @@ import 'package:meta/meta.dart';
 @immutable
 class ComparableVersion implements Comparable<ComparableVersion> {
   /// The major version component.
-  final int major;
+  final num major;
 
   /// The minor version component.
   final int minor;
@@ -39,7 +39,7 @@ class ComparableVersion implements Comparable<ComparableVersion> {
 
   // Pre-computed tuple for compareTo — unmodifiable so callers cannot
   // mutate the internal state through the List reference.
-  late final List<int> _parts = List.unmodifiable([major, minor, patch]);
+  late final List<num> _parts = List<num>.unmodifiable([major, minor, patch]);
 
   /// Private constructor used by the factory after parsing.
   ComparableVersion._(this._original, this.major, this.minor, this.patch);
@@ -76,7 +76,7 @@ class ComparableVersion implements Comparable<ComparableVersion> {
     for (var i = 0; i < 3; i++) {
       final diff = _parts[i] - other._parts[i];
       if (diff != 0) {
-        return diff;
+        return diff.toInt();
       }
     }
     return 0;

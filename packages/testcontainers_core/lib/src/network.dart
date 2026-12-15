@@ -43,8 +43,8 @@ class Network {
   ///
   /// An optional [dockerClient] can be injected for testing; the default
   /// instance reads connection settings from the environment.
-  Network({DockerClient? dockerClient})
-      : name = const Uuid().v4(),
+  Network({required String prefix, DockerClient? dockerClient})
+      : name = '$prefix-${const Uuid().v4()}',
         _dockerClient = dockerClient ?? DockerClient();
 
   /// The Docker-assigned network ID, or `null` before [create] is called.
@@ -57,17 +57,6 @@ class Network {
   Future<Network> create() async {
     _networkId = await _dockerClient.createNetwork(name);
     return this;
-  }
-
-  /// Removes the Docker network.
-  ///
-  /// Safe to call even if [create] was never called — does nothing in that
-  /// case.
-  Future<void> remove() async {
-    final id = _networkId;
-    if (id != null) {
-      await _dockerClient.removeNetwork(id);
-    }
   }
 
   /// Attaches [containerId] to this network.

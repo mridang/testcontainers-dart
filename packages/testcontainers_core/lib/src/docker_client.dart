@@ -916,8 +916,8 @@ class DockerClient {
 
     if (insideContainer()) {
       final gw = defaultGatewayIp();
-      if (gw != null) {
-        return gw;
+      if (gw.isNotEmpty) {
+        return gw.first;
       }
     }
     return 'localhost';

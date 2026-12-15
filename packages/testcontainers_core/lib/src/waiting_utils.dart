@@ -127,8 +127,8 @@ abstract class WaitStrategy {
   /// Sets the poll interval between readiness checks.
   ///
   /// Returns `this` to allow fluent chaining.
-  WaitStrategy withPollInterval(Duration interval) {
-    pollInterval = interval;
+  WaitStrategy withPollInterval(int millis) {
+    pollInterval = Duration(milliseconds: millis);
     return this;
   }
 

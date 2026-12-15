@@ -34,32 +34,6 @@ class ContainerStartException implements Exception {
   String toString() => 'ContainerStartException: $message';
 }
 
-/// Thrown when a running container cannot be reached over the network.
-///
-/// Raised when the host IP address or mapped port of a container cannot be
-/// determined, or when the [Reaper] (ryuk) TCP handshake fails after all
-/// retry attempts are exhausted.
-///
-/// Example:
-/// ```dart
-/// try {
-///   await container.start();
-/// } on ContainerConnectException catch (e) {
-///   print(e.message);
-/// }
-/// ```
-@immutable
-class ContainerConnectException implements Exception {
-  /// Human-readable description of why the connection could not be established.
-  final String message;
-
-  /// Creates a [ContainerConnectException] with the given [message].
-  const ContainerConnectException(this.message);
-
-  @override
-  String toString() => 'ContainerConnectException: $message';
-}
-
 /// Thrown when an operation requires a running container but the container is
 /// not (or is no longer) in the `running` state.
 ///
