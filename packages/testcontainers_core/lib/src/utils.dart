@@ -70,9 +70,6 @@ bool isMac() => Platform.isMacOS;
 /// Returns `true` when the current platform is Linux.
 bool isLinux() => Platform.isLinux;
 
-/// Returns `true` when the current platform is Windows.
-bool isWindows() => Platform.isWindows;
-
 /// Returns the Docker container ID of the current process, or `null`.
 ///
 /// Reads `/proc/self/cgroup` and looks for lines whose cgroup path starts with
