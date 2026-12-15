@@ -729,7 +729,7 @@ class Reaper {
   /// Concurrent calls that arrive before initialisation completes share the
   /// same [Future] and will all receive the same [Reaper] instance.
   ///
-  /// Throws `ContainerConnectException` when the Ryuk container's host/port
+  /// Throws `ContainerStartException` when the Ryuk container's host/port
   /// cannot be determined, or when all 50 TCP connection attempts fail.
   static Future<Reaper> getInstance() => _initFuture ??= _createInstance();
 
@@ -785,7 +785,7 @@ class Reaper {
     final containerPort = await ryukContainer.exposedPort(8080);
 
     if (containerHost.isEmpty || containerPort == 0) {
-      throw ContainerConnectException(
+      throw ContainerStartException(
         'Could not obtain network details for ryuk container. '
         'Host: $containerHost Port: $containerPort',
       );
