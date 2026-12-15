@@ -17,5 +17,6 @@ dartdoc:
     - unknown-file
     - unknown-macro
     - unresolved-doc-reference
-  linkTo:
-    url: 'https://github.com/mridang/testcontainers-dart/blob/%r%/packages/testcontainers_compose/%f%#L%l%'
+  linkToSource:
+    root: '../..'
+    uriTemplate: 'https://github.com/mridang/testcontainers-dart/blob/%r%/%f%#L%l%'
