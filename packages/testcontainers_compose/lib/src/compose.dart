@@ -487,11 +487,6 @@ class DockerCompose {
   /// Defaults to `false`.
   final bool quietPull;
 
-  /// Whether to pass `--quiet-build` to `docker compose up --build`.
-  ///
-  /// Defaults to `false`.
-  final bool quietBuild;
-
   Map<String, WaitStrategy>? _waitStrategies;
   late final DockerClient _dockerClient = DockerClient();
 
@@ -514,7 +509,6 @@ class DockerCompose {
     this.dockerCommandPath,
     List<String>? profiles,
     this.quietPull = false,
-    this.quietBuild = false,
   })  : composeFileName = _unmodifiableOrNull(composeFileName),
         envFile = _unmodifiableOrNull(envFile),
         services = _unmodifiableOrNull(services),
@@ -579,7 +573,6 @@ class DockerCompose {
       ...composeCommandProperty,
       'up',
       if (build) '--build',
-      if (build && quietBuild) '--quiet-build',
       if (wait) '--wait' else '--detach',
       ...?services,
     ]);
@@ -829,10 +822,10 @@ class DockerCompose {
   /// Returns [PublishedPortModel.publishedPort] after normalisation, or `null`
   /// when the publisher has no published port. Throws [NoSuchPortExposed] when
   /// filters match more than one publisher.
-  int? servicePort({String? serviceName, int? port}) {
+  String? servicePort({String? serviceName, int? port}) {
     final publisher =
         container(serviceName).publisher(byPort: port).normalize();
-    return publisher.publishedPort;
+    return publisher.publishedPort?.toString();
   }
 
   /// Returns both the normalised host address and ephemeral port for a service.
@@ -859,11 +852,9 @@ class DockerCompose {
   /// seconds. Connection errors and non-2xx/3xx responses are treated as
   /// transient failures.
   ///
-  /// Returns `this` for chaining.
-  ///
   /// Throws [TimeoutException] when the deadline is exceeded without a
   /// successful response.
-  Future<DockerCompose> waitFor(String url) async {
+  Future<void> waitFor(String url) async {
     final timeout = Duration(
       milliseconds: (testcontainersConfig.timeout * 1000).toInt(),
     );
@@ -873,7 +864,7 @@ class DockerCompose {
         final response =
             await http.get(Uri.parse(url)).timeout(const Duration(seconds: 1));
         if (response.statusCode >= 200 && response.statusCode < 300) {
-          return this;
+          return;
         }
       } catch (_) {
         // connection refused / timeout — keep trying

@@ -326,7 +326,7 @@ class DockerContainer implements WaitStrategyTarget {
   ///
   /// Returns `this` for chaining.
   DockerContainer maybeEmulateAmd64() {
-    if (isArm() && !_kwargs.containsKey('platform')) {
+    if (isArm64() && !_kwargs.containsKey('platform')) {
       return withKwargs({'platform': 'linux/amd64'});
     }
     return this;

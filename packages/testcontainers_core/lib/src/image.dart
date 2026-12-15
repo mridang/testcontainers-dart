@@ -11,7 +11,7 @@ import 'docker_client.dart';
 ///
 /// Use [build] to trigger the Docker daemon to build the image from [path].
 /// The resulting image can then be referenced by [DockerContainer] using its
-/// [tag] or [shortId].
+/// [tag].
 ///
 /// Example:
 /// ```dart
@@ -68,20 +68,10 @@ class DockerImage {
     DockerClient? dockerClient,
   }) : _dockerClient = dockerClient ?? DockerClient();
 
-  /// Returns the first 12 characters of the image ID (the "short" form).
-  ///
-  /// The `sha256:` prefix is stripped before truncating. Returns an empty
-  /// string before [build] is called.
-  String get shortId {
-    final id = _imageId ?? '';
-    final stripped = id.startsWith('sha256:') ? id.substring(7) : id;
-    return stripped.length > 12 ? stripped.substring(0, 12) : stripped;
-  }
-
   /// Builds the Docker image and returns `this`.
   ///
   /// Sends the contents of [path] as a tar archive to the Docker daemon's
-  /// `POST /build` endpoint. The resulting image ID is stored in [shortId].
+  /// `POST /build` endpoint. The resulting image ID is kept for later calls.
   ///
   /// Throws `HttpException` if the build fails (non-2xx response from the
   /// Docker daemon).
@@ -104,15 +94,12 @@ class DockerImage {
   /// Parameters:
   /// - [force] — forces removal even if the image is referenced by stopped
   ///   containers. Defaults to `true`.
-  /// - [noPrune] — when `true`, parent images are not removed. Defaults to
-  ///   `false`.
-  Future<void> remove({bool force = true, bool noPrune = false}) async {
+  Future<void> remove({bool force = true}) async {
     final imageId = _imageId;
     if (imageId != null && cleanUp) {
       await _dockerClient.removeImage(
         imageId,
         force: force,
-        noPrune: noPrune,
       );
     }
   }

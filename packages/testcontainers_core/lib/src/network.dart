@@ -11,7 +11,7 @@ import 'docker_client.dart';
 
 /// A Docker user-defined network managed by testcontainers-dart.
 ///
-/// Networks are created lazily via [create] and removed via [remove]. The
+/// Networks are created lazily via [start] and removed via [remove]. The
 /// static [use] helper combines both operations with a try/finally guarantee,
 /// matching the context-manager pattern used in testcontainers-python.
 ///
@@ -47,21 +47,21 @@ class Network {
       : name = const Uuid().v4(),
         _dockerClient = dockerClient ?? DockerClient();
 
-  /// The Docker-assigned network ID, or `null` before [create] is called.
+  /// The Docker-assigned network ID, or `null` before [start] is called.
   String? get id => _networkId;
 
   /// Creates the Docker network and returns `this`.
   ///
   /// Must be called before passing the network to any container. Stores the
   /// Docker-assigned [id] for use in subsequent [connect] and [remove] calls.
-  Future<Network> create() async {
+  Future<Network> start() async {
     _networkId = await _dockerClient.createNetwork(name);
     return this;
   }
 
   /// Removes the Docker network.
   ///
-  /// Safe to call even if [create] was never called — does nothing in that
+  /// Safe to call even if [start] was never called — does nothing in that
   /// case.
   Future<void> remove() async {
     final id = _networkId;
@@ -75,7 +75,7 @@ class Network {
   /// Optional [networkAliases] are DNS names through which other containers
   /// on the same network can reach [containerId].
   ///
-  /// Throws [StateError] if [create] has not been called yet.
+  /// Throws [StateError] if [start] has not been called yet.
   Future<void> connect(
     String containerId, {
     List<String>? networkAliases,
@@ -106,7 +106,7 @@ class Network {
   /// ```
   static Future<T> use<T>(Future<T> Function(Network) fn) async {
     final network = Network();
-    await network.create();
+    await network.start();
     try {
       return await fn(network);
     } finally {
