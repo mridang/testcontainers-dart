@@ -15,12 +15,13 @@ defaults:
 jobs:
   code-formatting:
     runs-on: ubuntu-latest
-    env:
-      PUB_CACHE: ${{ github.workspace }}/.pub
 
     steps:
       - name: Runner Common Setup
         uses: mridang/action-runner-common@v1
+
+      - name: Set pub cache
+        run: echo "PUB_CACHE=$XDG_CACHE_HOME/pub" >> "$GITHUB_ENV"
 
       - name: Checkout code
         uses: actions/checkout@v5
@@ -29,14 +30,6 @@ jobs:
         uses: dart-lang/setup-dart@v1
         with:
           sdk: stable
-
-      - name: Cache pub dependencies
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.PUB_CACHE }}
-          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pub-
 
       - name: Install Dependencies
         run: |
