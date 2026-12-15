@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [master]
+    branches: [master, spike/base-api]
   pull_request:
 
 permissions:
@@ -44,6 +44,11 @@ jobs:
           echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
           "$PUB_CACHE/bin/melos" bootstrap
 
+      - name: Link Docs To Source
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: sed -i "s/%r%/${SOURCE_SHA}/" packages/*/dartdoc_options.yaml
+
       - name: Generate Docs
         run: melos run doc
 
@@ -63,6 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -75,5 +81,6 @@ jobs:
       - name: Check for breaking changes
         uses: mridang/action-breaking-changes@v1
         with:
+          language: dart
           path: ${{ matrix.package }}
           source-root: packages/${{ matrix.package }}
