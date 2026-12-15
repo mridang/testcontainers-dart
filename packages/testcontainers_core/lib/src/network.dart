@@ -11,7 +11,7 @@ import 'docker_client.dart';
 
 /// A Docker user-defined network managed by testcontainers-dart.
 ///
-/// Networks are created lazily via [create] and removed via [remove]. The
+/// Networks are created lazily via [create] and removed via `remove`. The
 /// static [use] helper combines both operations with a try/finally guarantee,
 /// matching the context-manager pattern used in testcontainers-python.
 ///
@@ -53,7 +53,7 @@ class Network {
   /// Creates the Docker network and returns `this`.
   ///
   /// Must be called before passing the network to any container. Stores the
-  /// Docker-assigned [id] for use in subsequent [connect] and [remove] calls.
+  /// Docker-assigned [id] for use in subsequent [connect] and `remove` calls.
   Future<Network> create() async {
     _networkId = await _dockerClient.createNetwork(name);
     return this;
