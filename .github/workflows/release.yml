@@ -28,7 +28,7 @@ jobs:
         run: echo "PUB_CACHE=$XDG_CACHE_HOME/pub" >> "$GITHUB_ENV"
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
@@ -42,7 +42,7 @@ jobs:
           "$PUB_CACHE/bin/melos" bootstrap
 
       - name: Setup Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
