@@ -28,7 +28,7 @@ jobs:
         run: echo "PUB_CACHE=$XDG_CACHE_HOME/pub" >> "$GITHUB_ENV"
 
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup Dart
         uses: dart-lang/setup-dart@v1
