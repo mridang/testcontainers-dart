@@ -1,4 +1,7 @@
 dartdoc:
+  linkToSource:
+    root: '../..'
+    uriTemplate: 'https://github.com/mridang/testcontainers-dart/blob/%r%/%f%#L%l%'
   errors:
     - ambiguous-doc-reference
     - ambiguous-reexport

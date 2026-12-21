@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [master]
+    branches: [master, spike/base-api]
   pull_request:
 
 permissions:
@@ -36,6 +36,11 @@ jobs:
           dart pub global activate melos
           echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
           "$PUB_CACHE/bin/melos" bootstrap
+
+      - name: Link the source
+        run: sed -i "s/%r%/$SHA/" packages/*/dartdoc_options.yaml
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Generate Docs
         run: melos run doc
