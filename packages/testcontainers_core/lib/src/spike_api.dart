@@ -152,7 +152,7 @@ mixin Walker {
 }
 
 /// Mixin restricted to a class.
-mixin Restricted on Base {
+mixin Restricted on Other {
   /// Method.
   void restricted() {}
 }
@@ -179,42 +179,42 @@ abstract class Contract {
 }
 
 /// Class whose superclass changes.
-class Child extends Base {}
+class Child extends Other {}
 
 /// Class whose mixin is removed.
-class Mixed with Greeter, Walker {}
+class Mixed with Greeter {}
 
 /// Class whose interface is removed.
-class Implementor implements Contract {
-  @override
-  void required() {}
-}
+class Implementor {}
 
 /// Class that becomes abstract.
-class WillBeAbstract {
+abstract class WillBeAbstract {
   /// Method.
   void m() {}
 }
 
 /// Class that becomes final.
-class WillBeFinal {}
+final class WillBeFinal {}
 
 /// Class that becomes sealed.
-class WillBeSealed {}
+sealed class WillBeSealed {}
 
 /// Class that becomes base.
-class WillBeBase {}
+base class WillBeBase {}
 
 /// Class that becomes interface.
-class WillBeInterface {}
+interface class WillBeInterface {}
 
 /// Class that becomes a mixin class.
-class WillBeMixinClass {}
+mixin class WillBeMixinClass {}
 
 /// Abstract class that gains an abstract member.
 abstract class GainsAbstract {
   /// Existing member.
   void existing();
+
+  /// New abstract member.
+  void another();
 }
 
 /// Abstract class that becomes concrete.
@@ -327,19 +327,19 @@ class Widget {
   factory Widget.fromX() => Widget();
 
   /// Factory constructor that becomes a generative constructor.
-  factory Widget.fact() => Widget();
+  Widget.fact();
 
   /// Generative constructor that becomes a factory.
-  Widget.gen();
+  factory Widget.gen() => Widget();
 
   /// Constant constructor that stops being const.
-  Widget.constant();
+  factory Widget.constant() => Widget();
 }
 
 /// Class with a const constructor.
 class Constant {
   /// Const constructor that stops being const.
-  const Constant();
+  Constant();
 }
 
 /// Generic class whose type parameters change.
