@@ -1,32 +1,23 @@
 /// Constant that stays.
 const int stays = 1;
 
-/// Constant that is removed.
-const int removedConst = 2;
-
 /// Constant whose value changes.
 const String changedConst = 'one';
-
-/// Variable that is removed.
-int removedVar = 3;
 
 /// Variable whose type changes.
 int changedVar = 4;
 
-/// Function that is removed.
-void removedFn() {}
-
 /// Function that gains a required parameter.
-void addRequired(int a) {}
+void addRequired(int a, int b) {}
 
 /// Function that loses a parameter.
-void dropParam(int a, int b) {}
+void dropParam(int a) {}
 
 /// Function whose parameter type changes.
-void changeType(int a) {}
+void changeType(String a) {}
 
 /// Function whose positional parameter is renamed.
-void renameParam(int first) {}
+void renameParam(int second) {}
 
 /// Function whose optional positional parameter becomes required.
 void optToReq(int a, [int b = 1]) {}
@@ -41,13 +32,13 @@ void defaultChanges([int a = 1]) {}
 void gainOptional(int a) {}
 
 /// Function that gains a named parameter.
-void gainNamed(int a) {}
+void gainNamed(int a, {int extra = 1}) {}
 
 /// Function that loses a named parameter.
-void dropNamed(int a, {int flag = 1}) {}
+void dropNamed(int a) {}
 
 /// Function whose named parameter is renamed.
-void renameNamed({int old = 1}) {}
+void renameNamed({int fresh = 1}) {}
 
 /// Function whose named parameter becomes required.
 void namedToRequired({int flag = 1}) {}
@@ -179,16 +170,13 @@ abstract class Contract {
 }
 
 /// Class whose superclass changes.
-class Child extends Base {}
+class Child extends Other {}
 
 /// Class whose mixin is removed.
-class Mixed with Greeter, Walker {}
+class Mixed with Greeter {}
 
 /// Class whose interface is removed.
-class Implementor implements Contract {
-  @override
-  void required() {}
-}
+class Implementor {}
 
 /// Class that becomes abstract.
 class WillBeAbstract {
@@ -222,6 +210,12 @@ abstract class BecomesConcrete {}
 
 /// Class that stays.
 class Widget {
+  /// New field.
+  int freshField = 0;
+
+  /// New static.
+  static const int freshStatic = 1;
+
   /// Constant that stays.
   static const int limit = 10;
 
@@ -235,10 +229,10 @@ class Widget {
   static void staticGone() {}
 
   /// Static method that becomes an instance method.
-  static void toInstance() {}
+  void toInstance() {}
 
   /// Instance method that becomes static.
-  void toStatic() {}
+  static void toStatic() {}
 
   /// Static variable whose type changes.
   static int staticVar = 1;
@@ -317,6 +311,9 @@ class Widget {
   /// Creates it.
   Widget();
 
+  /// New constructor.
+  Widget.fresh();
+
   /// Named constructor that is removed.
   Widget.removed();
 
@@ -374,6 +371,9 @@ enum Kind {
 
 /// Enum whose values are reordered.
 enum Order {
+  /// Zero.
+  zero,
+
   /// One.
   one,
 
