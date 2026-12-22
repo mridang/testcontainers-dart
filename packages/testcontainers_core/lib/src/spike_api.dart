@@ -100,9 +100,6 @@ void oldName() {}
 /// Typedef that is removed.
 typedef RemovedTypedef = void Function();
 
-/// Typedef whose signature changes.
-typedef ChangedTypedef = int Function(int a);
-
 /// Typedef that stays.
 typedef StaysTypedef = void Function();
 
@@ -270,13 +267,8 @@ class Widget {
   /// Getter that is removed.
   int get removedGetter => 1;
 
-  /// Setter that is removed.
-  set removedSetter(int v) {}
-
   /// Getter and setter where the setter is removed.
   int get both => 1;
-
-  set both(int v) {}
 
   /// Field converted to a getter.
   int fieldToGetter = 0;
@@ -286,9 +278,6 @@ class Widget {
 
   /// Method that is removed.
   void removeMe() {}
-
-  /// Operator that is removed.
-  bool operator <(Widget other) => true;
 
   /// Operator whose parameter changes.
   int operator [](int index) => index;
@@ -317,14 +306,8 @@ class Widget {
   /// Creates it.
   Widget();
 
-  /// Named constructor that is removed.
-  Widget.removed();
-
   /// Named constructor that gains a parameter.
   Widget.named(int a);
-
-  /// Factory constructor that is removed.
-  factory Widget.fromX() => Widget();
 
   /// Factory constructor that becomes a generative constructor.
   factory Widget.fact() => Widget();
@@ -365,9 +348,6 @@ enum Kind {
   /// First.
   alpha,
 
-  /// Second that is removed.
-  beta,
-
   /// Third.
   gamma
 }
@@ -395,17 +375,12 @@ enum Level {
   /// Rank that is removed.
   final int rank;
 
-  /// Method that is removed.
-  int doubled() => rank * 2;
 }
 
 /// Extension that stays with members that change.
 extension StringTools on String {
   /// Getter that stays.
   int get size => length;
-
-  /// Method that is removed.
-  String shout() => toUpperCase();
 
   /// Method that gains a parameter.
   String repeat(int n) => this * n;
@@ -419,9 +394,6 @@ extension NumTools on num {
 
 /// Extension type whose representation changes.
 extension type Id(int value) {
-  /// Method that is removed.
-  int removedMember() => value;
-
   /// Method that stays.
   int kept() => value;
 }
@@ -431,8 +403,8 @@ extension type Name(String value) {}
 
 /// Class with a callable and toString change.
 class Callable {
-  /// Call operator that is removed.
-  void call() {}
+  /// Other.
+  void other() {}
 }
 
 /// Class for non-breaking additions.
