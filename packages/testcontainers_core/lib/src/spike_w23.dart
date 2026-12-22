@@ -223,7 +223,7 @@ class W23LosesConst {
   final int v;
 
   /// Builds it.
-  const W23LosesConst(this.v);
+  W23LosesConst(this.v);
 }
 
 
@@ -231,46 +231,43 @@ class W23LosesConst {
 class W23LosesFactory {
   /// Builds it.
   W23LosesFactory();
-
-  /// Goes.
-  factory W23LosesFactory.shared() => W23LosesFactory();
 }
 
 
 /// Class whose named constructor is renamed.
 class W23RenamedCtor {
   /// Builds it from a value.
-  W23RenamedCtor.fromValue(int v);
+  W23RenamedCtor.withValue(int v);
 }
 
 
 /// Class whose field becomes final.
 class W23FieldFinal {
   /// The value.
-  int v = 0;
+  final int v = 0;
 }
 
 
 /// Callback alias whose parameter type changes.
-typedef W23ChangedAlias = void Function(int a);
+typedef W23ChangedAlias = void Function(String a);
 
 
 /// Class whose method return becomes nullable.
 class W23NullableReturn {
   /// Finds it.
-  int find() => 1;
+  int? find() => 1;
 }
 
 
 /// Class whose positional parameter becomes a required named one.
 class W23PosToNamed {
   /// Runs.
-  int run(int a) => a;
+  int run({required int a}) => a;
 }
 
 
 /// Class whose static method becomes an instance method.
 class W23StaticToInstance {
   /// Makes one.
-  static int make() => 1;
+  int make() => 1;
 }
