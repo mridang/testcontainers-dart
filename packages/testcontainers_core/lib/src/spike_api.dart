@@ -11,7 +11,7 @@ const String changedConst = 'one';
 int removedVar = 3;
 
 /// Variable whose type changes.
-int changedVar = 4;
+String changedVar = '4';
 
 /// Function that is removed.
 void removedFn() {}
@@ -86,13 +86,13 @@ Future<int> becomesSync() async => 1;
 Future<int> becomesStream() async => 1;
 
 /// Function whose type parameter bound changes.
-T boundChanges<T extends num>(T value) => value;
+T boundChanges<T extends int>(T value) => value;
 
 /// Function that gains a type parameter.
-void gainTypeParam<T>(T value) {}
+void gainTypeParam<T, U>(T value) {}
 
 /// Function that loses a type parameter.
-void loseTypeParam<T, U>(T a, U b) {}
+void loseTypeParam<T>(T a, int b) {}
 
 /// Function that is renamed.
 void oldName() {}
@@ -104,7 +104,7 @@ typedef RemovedTypedef = void Function();
 typedef ChangedTypedef = int Function(int a);
 
 /// Typedef that stays.
-typedef StaysTypedef = void Function();
+typedef StaysTypedef = int Function();
 
 /// Class that is removed.
 class RemovedClass {
@@ -241,13 +241,13 @@ class Widget {
   void toStatic() {}
 
   /// Static variable whose type changes.
-  static int staticVar = 1;
+  static String staticVar = '1';
 
   /// Field that is removed.
   int removedField = 0;
 
   /// Field whose type changes.
-  int changedField = 0;
+  String changedField = '0';
 
   /// Field that becomes final.
   int becomesFinal = 0;
@@ -282,7 +282,7 @@ class Widget {
   int fieldToGetter = 0;
 
   /// Getter whose type changes.
-  int get typedGetter => 1;
+  String get typedGetter => '1';
 
   /// Method that is removed.
   void removeMe() {}
@@ -306,7 +306,7 @@ class Widget {
   void dropNamed({int flag = 1}) {}
 
   /// Method whose return changes.
-  int returns() => 1;
+  String returns() => '1';
 
   /// Method that becomes async.
   int async1() => 1;
@@ -345,20 +345,20 @@ class Constant {
 /// Generic class whose type parameters change.
 class Box<T> {
   /// Value.
-  T? value;
+  List<T>? value;
 
   /// Method with its own type parameter.
-  U convert<U>(U x) => x;
+  U convert<U extends num>(U x) => x;
 }
 
 /// Generic class whose bound changes.
-class Bounded<T extends num> {}
+class Bounded<T extends int> {}
 
 /// Generic class that gains a type parameter.
-class Gains<T> {}
+class Gains<T, U> {}
 
 /// Generic class that loses a type parameter.
-class Loses<T, U> {}
+class Loses<T> {}
 
 /// Enum whose values change.
 enum Kind {
