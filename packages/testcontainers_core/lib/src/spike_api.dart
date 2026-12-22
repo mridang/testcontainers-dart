@@ -41,49 +41,51 @@ void defaultChanges([int a = 1]) {}
 void gainOptional(int a) {}
 
 /// Function that gains a named parameter.
-void gainNamed(int a) {}
+void gainNamed(int a, {int extra = 1}) {}
 
 /// Function that loses a named parameter.
-void dropNamed(int a, {int flag = 1}) {}
+void dropNamed(int a) {}
 
 /// Function whose named parameter is renamed.
-void renameNamed({int old = 1}) {}
+void renameNamed({int fresh = 1}) {}
 
 /// Function whose named parameter becomes required.
-void namedToRequired({int flag = 1}) {}
+void namedToRequired({required int flag}) {}
 
 /// Function whose required named parameter becomes optional.
-void requiredToNamed({required int flag}) {}
+void requiredToNamed({int flag = 1}) {}
 
 /// Function whose named parameter default changes.
-void namedDefault({int flag = 1}) {}
+void namedDefault({int flag = 2}) {}
 
 /// Function whose positional becomes named.
 void posToNamed(int a, [int b = 1]) {}
 
 /// Function that gains nullability in a parameter.
-void widenParam(int a) {}
+void widenParam(int? a) {}
 
 /// Function that loses nullability in a parameter.
-void narrowParam(int? a) {}
+void narrowParam(int a) {}
 
 /// Function whose return type changes.
-int changeReturn() => 1;
+String changeReturn() => '1';
 
 /// Function whose return becomes nullable.
-int returnNullable() => 1;
+int? returnNullable() => 1;
 
 /// Function whose return stops being nullable.
-int? returnNonNull() => 1;
+int returnNonNull() => 1;
 
 /// Function that becomes asynchronous.
-int becomesAsync() => 1;
+Future<int> becomesAsync() async => 1;
 
 /// Function that becomes synchronous.
-Future<int> becomesSync() async => 1;
+int becomesSync() => 1;
 
 /// Function that becomes a stream.
-Future<int> becomesStream() async => 1;
+Stream<int> becomesStream() async* {
+  yield 1;
+}
 
 /// Function whose type parameter bound changes.
 T boundChanges<T extends num>(T value) => value;
@@ -309,7 +311,7 @@ class Widget {
   int returns() => 1;
 
   /// Method that becomes async.
-  int async1() => 1;
+  Future<int> async1() async => 1;
 
   /// Method that becomes private.
   void makePrivate() {}
