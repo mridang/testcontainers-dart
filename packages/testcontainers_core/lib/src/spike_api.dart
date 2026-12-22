@@ -166,12 +166,6 @@ class Base {
   void moves() {}
 }
 
-/// Other base class.
-class Other {
-  /// Method of the other base.
-  void otherMethod() {}
-}
-
 /// Interface that is implemented.
 abstract class Contract {
   /// Required member.
