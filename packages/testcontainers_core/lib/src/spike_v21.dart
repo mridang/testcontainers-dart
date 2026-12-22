@@ -2,7 +2,7 @@
 class V21NbIface {}
 
 /// Class that gains an implements clause.
-class V21NbImpl {}
+class V21NbImpl implements V21NbIface {}
 
 /// Enum that gains a member.
 enum V21NbEnum {
@@ -10,109 +10,159 @@ enum V21NbEnum {
   a,
 
   /// Second.
-  b
+  b;
+
+  /// Label.
+  String get label => name;
 }
 
 /// Function type whose parameter is renamed.
-typedef V21NbFn = void Function(int a);
+typedef V21NbFn = void Function(int b);
 
-/// Class whose documentation changes.
+/// Class whose documentation changed and now says a good deal more.
 class V21NbDoc {}
 
 /// Class whose members are reordered.
 class V21NbOrder {
-  /// First method.
-  void a() {}
-
   /// Second method.
   void b() {}
+
+  /// First method.
+  void a() {}
 }
 
 /// Class with a method that gets deprecated.
 class V21NbDeprecate {
   /// Method to deprecate.
+  @Deprecated('Use something else.')
   void old() {}
 }
 
 /// Abstract class whose method gets a body.
 abstract class V21NbAbsM {
   /// Method.
-  void m();
+  void m() {}
 }
 
 /// Extension that gains a getter.
 extension V21NbExt on int {
   /// First getter.
   int get first => this;
+
+  /// Second getter.
+  int get second => this;
 }
 
 /// Class with a private field whose type changes.
 class V21NbPrivate {
-  int _p = 0;
+  String _p = '';
 
   /// Reads it.
-  int read() => _p;
+  int read() => _p.length;
 }
 
 /// Class that gains a static constant.
 class V21NbStaticConst {
   /// Existing.
   int x = 0;
+
+  /// New constant.
+  static const int added = 3;
 }
 
 /// Constant whose value changes.
-const int v21NbConst = 1;
+const int v21NbConst = 2;
 
 /// Function that gains another optional parameter.
-void v21NbOptPos(int a, [int b = 0]) {}
+void v21NbOptPos(int a, [int b = 0, int c = 0]) {}
 
 /// Class that gains a named constructor.
 class V21NbNamedCtor {
   /// Default constructor.
   V21NbNamedCtor();
+
+  /// New named constructor.
+  V21NbNamedCtor.other();
 }
 
 /// Class that overrides toString.
-class V21NbToStr {}
+class V21NbToStr {
+  @override
+  String toString() => 'x';
+}
 
 /// Class whose type parameter bound is loosened.
-class V21NbBoundLoose<T extends int> {}
+class V21NbBoundLoose<T extends num> {}
 
 /// Function whose parameter widens.
-void v21NbA(int a) {}
+void v21NbA(num a) {}
 
 /// Class whose constructor gains an optional named parameter.
 class V21NbCtor {
   /// Constructor.
-  V21NbCtor(int a);
+  V21NbCtor(int a, {int b = 0});
 }
 
 /// Class that gains a static method.
 class V21NbStatic {
   /// Existing.
   void keep() {}
+
+  /// New static method.
+  static void added() {}
 }
 
 /// Class whose type parameter is renamed.
-class V21NbTP<T> {
+class V21NbTP<E> {
   /// Value.
-  T? v;
+  E? v;
 }
 
 /// Function whose return type narrows.
-Iterable<int> v21NbRet() => [];
+List<int> v21NbRet() => [];
 
 /// Function whose parameter becomes nullable.
-void v21NbNullable(int a) {}
+void v21NbNullable(int? a) {}
 
 /// Function whose required named parameter gets a default.
-void v21NbReqNamed({required int a}) {}
+void v21NbReqNamed({int a = 0}) {}
 
 /// Class whose field becomes a getter and setter pair.
 class V21NbAccessors {
-  /// Field.
-  int fieldToAcc = 0;
+  int _f = 0;
+
+  /// Getter.
+  int get fieldToAcc => _f;
+
+  /// Setter.
+  set fieldToAcc(int v) {
+    _f = v;
+  }
 }
+
+/// New function.
+void v21NewFn() {}
+
+/// New class.
+class V21NewClass {}
+
+/// New mixin.
+mixin V21NewMixin {}
+
+/// New typedef.
+typedef V21NewTypedef = int Function();
+
+/// New extension type.
+extension type V21NewExtT(int v) {}
+
+/// New enum.
+enum V21NewEnum {
+  /// Only.
+  only
+}
+
+/// New extension.
+extension V21NewExt on String {}
 
 /// Function return widened in a new type.
 void v21Placeholder() {}
