@@ -365,29 +365,23 @@ enum Kind {
   /// First.
   alpha,
 
-  /// Second that is removed.
-  beta,
-
   /// Third.
   gamma
 }
 
 /// Enum whose values are reordered.
 enum Order {
-  /// One.
-  one,
-
   /// Two.
-  two
+  two,
+
+  /// One.
+  one
 }
 
 /// Enum with a field that changes.
 enum Level {
   /// Low.
-  low(1),
-
-  /// High.
-  high(2);
+  low(5);
 
   /// Creates a level.
   const Level(this.rank);
@@ -402,7 +396,7 @@ enum Level {
 /// Extension that stays with members that change.
 extension StringTools on String {
   /// Getter that stays.
-  int get size => length;
+  String get size => '';
 
   /// Method that is removed.
   String shout() => toUpperCase();
@@ -412,7 +406,7 @@ extension StringTools on String {
 }
 
 /// Extension on another type, that changes its target.
-extension NumTools on num {
+extension NumTools on int {
   /// Doubles.
   num twice() => this * 2;
 }
@@ -427,7 +421,7 @@ extension type Id(int value) {
 }
 
 /// Extension type that gains an implements clause later.
-extension type Name(String value) {}
+extension type Name(int value) {}
 
 /// Class with a callable and toString change.
 class Callable {
