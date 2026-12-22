@@ -1,55 +1,61 @@
+/// Function that is new.
+void nbAddedFn() {}
+
+/// Class that is new.
+class NbAddedClass {}
+
 /// Function that is public after the change.
-void _nbWasPrivate() {}
+void nbWasPrivate() {}
 
 /// Function that gains an optional positional parameter.
-void nbOptPos(int a) {}
+void nbOptPos(int a, [int b = 0]) {}
 
 /// Function that gains an optional named parameter.
-void nbOptNamed(int a) {}
+void nbOptNamed(int a, {int b = 0}) {}
 
 /// Function whose required positional parameter becomes optional.
-void nbRelax(int a, int b) {}
+void nbRelax(int a, [int b = 0]) {}
 
 /// Function whose required named parameter becomes optional.
-void nbReqNamed({required int a}) {}
+void nbReqNamed({int a = 0}) {}
 
 /// Function whose parameter type is widened.
-void nbWiden(int a) {}
+void nbWiden(num a) {}
 
 /// Function whose parameter becomes nullable.
-void nbNullableParam(int a) {}
+void nbNullableParam(int? a) {}
 
 /// Function whose return type is narrowed.
-num nbNarrowRet() => 1;
+int nbNarrowRet() => 1;
 
 /// Function whose return type is narrowed to a subtype.
-Object nbNarrowObj() => '';
+String nbNarrowObj() => '';
 
-/// Function whose documentation changes only.
+/// Function whose documentation now says a good deal more than before.
 void nbDocOnly() {}
 
 /// Function whose body changes.
-int nbBody() => 1;
-
-/// Function that is declared first.
-void nbOrderA() {}
+int nbBody() => 2 + 3;
 
 /// Function that is declared second.
 void nbOrderB() {}
 
-/// Function that calls a private helper that is renamed.
-void nbCallsPrivate() => _nbHelper();
+/// Function that is declared first.
+void nbOrderA() {}
 
-void _nbHelper() {}
+/// Function that calls a private helper that is renamed.
+void nbCallsPrivate() => _nbHelperRenamed();
+
+void _nbHelperRenamed() {}
 
 /// Function whose positional parameter is renamed.
-void nbRenamePos(int first, [int second = 0]) {}
+void nbRenamePos(int renamed, [int other = 0]) {}
 
 /// Function whose named parameters are reordered.
-void nbReorderNamed({int a = 0, int b = 0}) {}
+void nbReorderNamed({int b = 0, int a = 0}) {}
 
 /// Function whose optional parameter gains a default.
-void nbGainDefault([int? a]) {}
+void nbGainDefault([int? a = 1]) {}
 
 /// Enum that gains a value.
 enum NbEnum {
@@ -57,7 +63,10 @@ enum NbEnum {
   one,
 
   /// Second.
-  two
+  two,
+
+  /// Third.
+  three
 }
 
 /// Abstract class whose method gains a default implementation.
