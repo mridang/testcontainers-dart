@@ -52,20 +52,20 @@ class NbStatics {
   Future<int> futureRet() async => 1;
 
   /// Method whose parameter becomes a function type.
-  void takes(int cb) {}
+  void takes(int Function() cb) {}
 }
 
 /// Class with a constructor whose named parameter becomes required.
 class NbCtor {
   /// Constructor.
-  NbCtor({int a = 0});
+  NbCtor({required int a});
 
   /// Named constructor whose parameter type changes.
-  NbCtor.named(int a);
+  NbCtor.named(String a);
 }
 
 /// Enum that implements an interface.
-enum NbEnumImpl implements NbMarker2 {
+enum NbEnumImpl {
   /// Value.
   v(1);
 
@@ -80,31 +80,30 @@ enum NbEnumImpl implements NbMarker2 {
 abstract class NbMarker2 {}
 
 /// Extension type that implements a type.
-extension type NbExtType(int value) implements Object {}
+extension type NbExtType(int value) {}
 
 /// Mixin that becomes a class.
-mixin NbMixinToClass {}
+class NbMixinToClass {}
 
 /// Enum that becomes a class.
-enum NbEnumToClass {
+class NbEnumToClass {
+  /// Creates it.
+  const NbEnumToClass();
+
   /// Only.
-  only
+  static const only = NbEnumToClass();
 }
 
 /// Top-level getter that is removed.
-int get nbTopGetter => 1;
-
 /// Top-level setter that is removed.
-set nbTopSetter(int v) {}
-
 /// Top-level variable whose type changes.
-final List<int> nbTopList = [];
+final List<String> nbTopList = [];
 
 /// Abstract class whose method return type changes.
 abstract class NbRet {
   /// Method.
-  int m();
+  String m();
 }
 
 /// Function that gains a required named parameter.
-void nbAddRequiredNamed({int a = 0}) {}
+void nbAddRequiredNamed({int a = 0, required int b}) {}

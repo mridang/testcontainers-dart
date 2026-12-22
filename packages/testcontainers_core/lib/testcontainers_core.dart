@@ -13,6 +13,6 @@ export 'src/version.dart';
 export 'src/wait_strategies.dart';
 export 'src/waiting_utils.dart';
 export 'src/spike_api.dart';
-export 'src/spike_nb.dart';
+export 'src/spike_nb.dart' hide NbHidden;
 export 'src/spike_new.dart';
 export 'src/spike_v21.dart';
