@@ -78,37 +78,29 @@ class W22Doc {
   void m() {}
 }
 
-/// Function that is removed.
-void w22Gone() {}
-
 /// Class that loses a method.
 class W22Methods {
   /// Alpha.
   void alpha() {}
 
-  /// Beta.
-  void beta() {}
 }
 
 /// Function whose parameter type changes.
-void w22ParamType(int a) {}
+void w22ParamType(String a) {}
 
 /// Function whose return type changes.
-int w22Return() => 1;
+String w22Return() => '';
 
 /// Function that gains a required positional parameter.
-void w22NeedsArg(int a) {}
+void w22NeedsArg(int a, int b) {}
 
 /// Function that gains a required named parameter.
-void w22NeedsNamed({int? a}) {}
+void w22NeedsNamed({required int a}) {}
 
 /// Enum that loses a value.
 enum W22Level {
   /// Low.
   low,
-
-  /// Mid.
-  mid,
 
   /// High.
   high,
@@ -118,61 +110,49 @@ enum W22Level {
 class W22Ctor {
   /// Default constructor.
   W22Ctor();
-
-  /// Named constructor.
-  W22Ctor.named();
 }
 
 /// Class whose field type changes.
 class W22Field {
   /// The count.
-  int count = 0;
+  String count = '';
 }
 
-/// Class that is removed.
-class W22Removed {}
-
 /// Function whose named parameter becomes required.
-void w22Required({int a = 0}) {}
+void w22Required({required int a}) {}
 
 /// Class that gains an abstract method.
 abstract class W22Abstract {
   /// A.
   void a();
+
+  /// B.
+  void b();
 }
 
 /// Class that stops implementing an interface.
-class W22Drops implements Comparable<int> {
-  @override
-  int compareTo(int other) => 0;
-}
+class W22Drops {}
 
 /// Class whose method becomes static.
 class W22Static {
   /// Make.
-  void make() {}
+  static void make() {}
 }
 
 /// Constant whose type changes.
-const int w22Const = 1;
+const String w22Const = '1';
 
 /// Function that loses a positional parameter.
-void w22Drop(int a, int b) {}
-
-/// Alias that is removed.
-typedef W22Alias = List<int>;
+void w22Drop(int a) {}
 
 /// Extension whose method is removed.
 extension W22ExtGone on int {
   /// Kept.
   int w22Kept() => this;
-
-  /// Dropped.
-  int w22Dropped() => this;
 }
 
 /// Class that gains a type parameter.
-class W22Gen<T> {}
+class W22Gen<T, U> {}
 
 /// Function whose positional parameter becomes named.
-void w22Named(int a) {}
+void w22Named({required int a}) {}
