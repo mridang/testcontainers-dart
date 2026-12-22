@@ -16,4 +16,5 @@ export 'src/spike_api.dart';
 export 'src/spike_nb.dart';
 export 'src/spike_new.dart';
 export 'src/spike_v21.dart';
+export 'src/spike_moved.dart';
 export 'src/spike_w22.dart';
