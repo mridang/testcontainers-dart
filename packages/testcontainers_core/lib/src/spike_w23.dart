@@ -154,27 +154,27 @@ class W23GainsOperator {
 
 
 /// Class whose type parameter bound is tightened.
-class W23Tight<T> {
+class W23Tight<T extends num> {
   /// The value.
   T? v;
 }
 
 
 /// Class that gains a type parameter.
-class W23GainsParam {
+class W23GainsParam<T> {
   /// Stays.
   void stays() {}
 }
 
 
 /// Parent that loses a method to its child.
-class W23MoveDownParent {
+class W23MoveDownParent {}
+
+/// Child that gains the method.
+class W23MoveDownChild extends W23MoveDownParent {
   /// Moved down.
   int moved() => 1;
 }
-
-/// Child that gains the method.
-class W23MoveDownChild extends W23MoveDownParent {}
 
 
 /// Interface that a class stops implementing.
@@ -184,8 +184,8 @@ abstract class W23Iface {
 }
 
 /// Class that stops implementing an interface.
-class W23StopsImplements implements W23Iface {
-  @override
+class W23StopsImplements {
+  /// Required.
   int required() => 1;
 }
 
@@ -197,21 +197,21 @@ mixin W23UsedMixin {
 }
 
 /// Class that stops using a mixin.
-class W23StopsMixin with W23UsedMixin {
+class W23StopsMixin {
   /// Stays.
   void stays() {}
 }
 
 
 /// Class that becomes final.
-class W23BecomesFinal {
+final class W23BecomesFinal {
   /// Stays.
   void stays() {}
 }
 
 
 /// Class that becomes abstract.
-class W23BecomesAbstract {
+abstract class W23BecomesAbstract {
   /// Stays.
   void stays() {}
 }
