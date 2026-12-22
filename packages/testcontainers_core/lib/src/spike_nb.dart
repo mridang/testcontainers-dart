@@ -63,71 +63,118 @@ enum NbEnum {
 /// Abstract class whose method gains a default implementation.
 abstract class NbIface {
   /// Method that gains a body.
-  void m();
+  void m() {}
 }
 
 /// Class whose bound is loosened.
-class NbBound<T extends num> {}
+class NbBound<T extends Object> {}
 
 /// Class that gains members.
-class NbGrows {
+class NbGrows with NbMover {
   /// Field that stays.
   int kept = 0;
 
+  /// New field.
+  int added = 0;
+
+  /// New static.
+  static const int addedStatic = 1;
+
+  /// New method.
+  void addedMethod() {}
+
+  /// New named constructor.
+  NbGrows.added();
+
+  /// New operator.
+  bool operator <(NbGrows o) => true;
+
   /// Private field that is renamed.
-  int _hidden = 0;
+  int _hiddenRenamed = 0;
 
   /// Getter that gains a setter.
-  int get both => _hidden;
+  int get both => _hiddenRenamed;
+
+  set both(int v) {}
 
   /// Final field that becomes mutable.
-  final int becomesMutable = 0;
+  int becomesMutable = 0;
 
   /// Final field that becomes late final.
-  final int lateFinal = 0;
+  late final int lateFinal;
 
   /// Getter that becomes a field.
-  int get getterToField => 0;
+  int getterToField = 0;
 
   /// Constructor that becomes const.
   NbGrows();
 
   /// Factory that becomes generative.
-  factory NbGrows.fact() => NbGrows();
+  NbGrows.fact();
 
   /// Method that moves to a mixin the class applies.
+}
+
+/// Mixin that provides moves.
+mixin NbMover {
+  /// Moves.
   void moves() {}
 }
 
+/// New mixin with a method.
+mixin NbMix {
+  /// Hello.
+  void hello() {}
+}
+
 /// Class that applies no mixin yet.
-class NbMixed {}
+class NbMixed with NbMix {}
 
 /// Marker interface.
 abstract class NbMarker {}
 
 /// Class that implements an interface later.
-class NbImpl {}
+class NbImpl implements NbMarker {}
 
 /// Class that becomes a mixin class.
-class NbMixinClass {}
+mixin class NbMixinClass {}
 
 /// Extension that gains a method.
 extension NbExt on int {
   /// Existing.
   int get nbDouble => this * 2;
+
+  /// New method.
+  int get nbTriple => this * 3;
 }
 
 /// Class that gains a const constructor.
 class NbConst {
   /// Constructor.
-  NbConst();
+  const NbConst();
 }
 
 /// Class with a field that is deprecated later.
 class NbDeprecate {
   /// Field.
+  @Deprecated('Use something else.')
   int old = 0;
 }
+
+/// New enum.
+enum NbNewEnum {
+  /// Only.
+  only
+}
+
+/// New extension.
+extension NbNewExt on String {}
+
+/// New typedef.
+typedef NbNewTypedef = void Function();
+
+/// New extension type.
+extension type NbNewId(int value) {}
 
 /// Class that exports a hidden type later.
 class NbHidden {}
