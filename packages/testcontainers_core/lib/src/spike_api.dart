@@ -1,20 +1,11 @@
 /// Constant that stays.
 const int stays = 1;
 
-/// Constant that is removed.
-const int removedConst = 2;
-
 /// Constant whose value changes.
 const String changedConst = 'one';
 
-/// Variable that is removed.
-int removedVar = 3;
-
 /// Variable whose type changes.
 int changedVar = 4;
-
-/// Function that is removed.
-void removedFn() {}
 
 /// Function that gains a required parameter.
 void addRequired(int a) {}
@@ -97,52 +88,17 @@ void loseTypeParam<T, U>(T a, U b) {}
 /// Function that is renamed.
 void oldName() {}
 
-/// Typedef that is removed.
-typedef RemovedTypedef = void Function();
-
 /// Typedef whose signature changes.
 typedef ChangedTypedef = int Function(int a);
 
 /// Typedef that stays.
 typedef StaysTypedef = void Function();
 
-/// Class that is removed.
-class RemovedClass {
-  /// Method of the removed class.
-  void run() {}
-}
-
-/// Mixin that is removed.
-mixin RemovedMixin {
-  /// Method of the removed mixin.
-  void mix() {}
-}
-
-/// Extension that is removed.
-extension RemovedExtension on String {
-  /// Method of the removed extension.
-  int get doubled => length * 2;
-}
-
-/// Enum that is removed.
-enum RemovedEnum {
-  /// Only value.
-  only
-}
-
-/// Extension type that is removed.
-extension type RemovedId(int value) {
-  /// Doubles it.
-  int get twice => value * 2;
-}
-
 /// Mixin with members.
 mixin Greeter {
   /// Greets and stays.
   void hello() {}
 
-  /// Mixin method that is removed.
-  void goodbye() {}
 }
 
 /// Second mixin.
@@ -225,14 +181,8 @@ class Widget {
   /// Constant that stays.
   static const int limit = 10;
 
-  /// Constant that is removed.
-  static const int oldLimit = 5;
-
   /// Constant whose value changes.
   static const int mode = 1;
-
-  /// Static method that is removed.
-  static void staticGone() {}
 
   /// Static method that becomes an instance method.
   static void toInstance() {}
@@ -242,9 +192,6 @@ class Widget {
 
   /// Static variable whose type changes.
   static int staticVar = 1;
-
-  /// Field that is removed.
-  int removedField = 0;
 
   /// Field whose type changes.
   int changedField = 0;
@@ -267,9 +214,6 @@ class Widget {
   /// Field that becomes private.
   int toPrivate = 0;
 
-  /// Getter that is removed.
-  int get removedGetter => 1;
-
   /// Setter that is removed.
   set removedSetter(int v) {}
 
@@ -283,9 +227,6 @@ class Widget {
 
   /// Getter whose type changes.
   int get typedGetter => 1;
-
-  /// Method that is removed.
-  void removeMe() {}
 
   /// Operator that is removed.
   bool operator <(Widget other) => true;
