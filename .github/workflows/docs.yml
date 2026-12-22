@@ -37,6 +37,9 @@ jobs:
           echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
           "$PUB_CACHE/bin/melos" bootstrap
 
+      - name: Set source revision
+        run: sed -i "s/REVPLACEHOLDER/${{ github.event.pull_request.head.sha || github.sha }}/" packages/testcontainers_core/dartdoc_options.yaml
+
       - name: Generate Docs
         run: melos run doc
 
