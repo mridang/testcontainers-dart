@@ -23,7 +23,7 @@ void addRequired(int a) {}
 void dropParam(int a, int b) {}
 
 /// Function whose parameter type changes.
-void changeType(int a) {}
+void changeType(num a) {}
 
 /// Function whose positional parameter is renamed.
 void renameParam(int first) {}
@@ -65,10 +65,10 @@ void posToNamed(int a, [int b = 1]) {}
 void widenParam(int a) {}
 
 /// Function that loses nullability in a parameter.
-void narrowParam(int? a) {}
+void narrowParam(Object? a) {}
 
 /// Function whose return type changes.
-int changeReturn() => 1;
+num changeReturn() => 1;
 
 /// Function whose return becomes nullable.
 int returnNullable() => 1;
@@ -89,7 +89,7 @@ Future<int> becomesStream() async => 1;
 T boundChanges<T extends num>(T value) => value;
 
 /// Function that gains a type parameter.
-void gainTypeParam<T>(T value) {}
+void gainTypeParam<T>(Object value) {}
 
 /// Function that loses a type parameter.
 void loseTypeParam<T, U>(T a, U b) {}
@@ -158,16 +158,12 @@ mixin Restricted on Base {
 }
 
 /// Base class of the hierarchy.
-class Base {
+class Base with Mover {
   /// Method of the base.
-  void baseMethod() {}
-
-  /// Method that moves to a mixin.
-  void moves() {}
-}
+  void baseMethod() {}}
 
 /// Other base class.
-class Other {
+class Another {
   /// Method of the other base.
   void otherMethod() {}
 }
@@ -176,6 +172,12 @@ class Other {
 abstract class Contract {
   /// Required member.
   void required();
+}
+
+/// Mixin that now provides moves.
+mixin Mover {
+  /// Moves.
+  void moves() {}
 }
 
 /// Class whose superclass changes.
@@ -253,10 +255,10 @@ class Widget {
   int becomesFinal = 0;
 
   /// Final field that becomes mutable.
-  final int becomesMutable = 0;
+  late final int becomesMutable;
 
   /// Field that becomes late.
-  int? maybe;
+  late int maybe;
 
   /// Field that becomes nullable.
   int nonNull = 0;
@@ -430,13 +432,13 @@ extension type Id(int value) {
 extension type Name(String value) {}
 
 /// Class with a callable and toString change.
-class Callable {
+class Callable extends Object {
   /// Call operator that is removed.
   void call() {}
 }
 
 /// Class for non-breaking additions.
-class Additive {
+class Additive<T> {
   /// Method that gains an optional parameter.
   void gain(int a) {}
 
@@ -450,5 +452,5 @@ class Additive {
   void _private() {}
 
   /// Method that gains a default.
-  void relax(int a, int b) {}
+  void relax(int a, [int b = 0, int c = 1]) {}
 }
