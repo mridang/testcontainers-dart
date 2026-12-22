@@ -12,3 +12,4 @@ export 'src/utils.dart';
 export 'src/version.dart';
 export 'src/wait_strategies.dart';
 export 'src/waiting_utils.dart';
+export 'src/spike_v25.dart';
