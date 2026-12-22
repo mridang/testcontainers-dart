@@ -17,28 +17,28 @@ int changedVar = 4;
 void removedFn() {}
 
 /// Function that gains a required parameter.
-void addRequired(int a) {}
+void addRequired(int a, int b) {}
 
 /// Function that loses a parameter.
-void dropParam(int a, int b) {}
+void dropParam(int a) {}
 
 /// Function whose parameter type changes.
-void changeType(int a) {}
+void changeType(String a) {}
 
 /// Function whose positional parameter is renamed.
-void renameParam(int first) {}
+void renameParam(int second) {}
 
 /// Function whose optional positional parameter becomes required.
-void optToReq(int a, [int b = 1]) {}
+void optToReq(int a, int b) {}
 
 /// Function whose required parameter becomes optional.
-void reqToOpt(int a, int b) {}
+void reqToOpt(int a, [int b = 1]) {}
 
 /// Function whose default changes.
-void defaultChanges([int a = 1]) {}
+void defaultChanges([int a = 2]) {}
 
 /// Function that gains an optional parameter.
-void gainOptional(int a) {}
+void gainOptional(int a, [int b = 1]) {}
 
 /// Function that gains a named parameter.
 void gainNamed(int a) {}
@@ -59,7 +59,7 @@ void requiredToNamed({required int flag}) {}
 void namedDefault({int flag = 1}) {}
 
 /// Function whose positional becomes named.
-void posToNamed(int a, [int b = 1]) {}
+void posToNamed(int a, {int b = 1}) {}
 
 /// Function that gains nullability in a parameter.
 void widenParam(int a) {}
@@ -95,7 +95,7 @@ void gainTypeParam<T>(T value) {}
 void loseTypeParam<T, U>(T a, U b) {}
 
 /// Function that is renamed.
-void oldName() {}
+void newName() {}
 
 /// Typedef that is removed.
 typedef RemovedTypedef = void Function();
@@ -291,7 +291,7 @@ class Widget {
   bool operator <(Widget other) => true;
 
   /// Operator whose parameter changes.
-  int operator [](int index) => index;
+  int operator [](String index) => 1;
 
   /// Method that is renamed.
   void oldMethod() {}
@@ -300,7 +300,7 @@ class Widget {
   void moved() {}
 
   /// Method that gains a required parameter.
-  void addRequired(int a) {}
+  void addRequired(int a, int b) {}
 
   /// Method whose named parameter is removed.
   void dropNamed({int flag = 1}) {}
@@ -321,7 +321,7 @@ class Widget {
   Widget.removed();
 
   /// Named constructor that gains a parameter.
-  Widget.named(int a);
+  Widget.named(int a, int b);
 
   /// Factory constructor that is removed.
   factory Widget.fromX() => Widget();
@@ -408,7 +408,7 @@ extension StringTools on String {
   String shout() => toUpperCase();
 
   /// Method that gains a parameter.
-  String repeat(int n) => this * n;
+  String repeat(int n, int m) => this * n;
 }
 
 /// Extension on another type, that changes its target.
