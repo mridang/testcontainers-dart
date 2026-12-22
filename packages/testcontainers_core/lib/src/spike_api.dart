@@ -1,6 +1,30 @@
 /// Constant that stays.
 const int stays = 1;
 
+/// New constant.
+const int fresh = 5;
+
+/// New function.
+void freshFn() {}
+
+/// New class.
+class FreshClass {}
+
+/// New mixin.
+mixin FreshMixin {}
+
+/// New enum.
+enum FreshEnum {
+  /// Value.
+  v
+}
+
+/// New extension.
+extension FreshExt on int {}
+
+/// New typedef.
+typedef FreshTypedef = void Function();
+
 /// Constant that is removed.
 const int removedConst = 2;
 
@@ -32,16 +56,16 @@ void renameParam(int first) {}
 void optToReq(int a, [int b = 1]) {}
 
 /// Function whose required parameter becomes optional.
-void reqToOpt(int a, int b) {}
+void reqToOpt(int a, [int b = 1]) {}
 
 /// Function whose default changes.
 void defaultChanges([int a = 1]) {}
 
 /// Function that gains an optional parameter.
-void gainOptional(int a) {}
+void gainOptional(int a, [int b = 1]) {}
 
 /// Function that gains a named parameter.
-void gainNamed(int a) {}
+void gainNamed(int a, {int extra = 1}) {}
 
 /// Function that loses a named parameter.
 void dropNamed(int a, {int flag = 1}) {}
@@ -53,7 +77,7 @@ void renameNamed({int old = 1}) {}
 void namedToRequired({int flag = 1}) {}
 
 /// Function whose required named parameter becomes optional.
-void requiredToNamed({required int flag}) {}
+void requiredToNamed({int flag = 1}) {}
 
 /// Function whose named parameter default changes.
 void namedDefault({int flag = 1}) {}
@@ -62,7 +86,7 @@ void namedDefault({int flag = 1}) {}
 void posToNamed(int a, [int b = 1]) {}
 
 /// Function that gains nullability in a parameter.
-void widenParam(int a) {}
+void widenParam(int? a) {}
 
 /// Function that loses nullability in a parameter.
 void narrowParam(int? a) {}
@@ -74,7 +98,7 @@ int changeReturn() => 1;
 int returnNullable() => 1;
 
 /// Function whose return stops being nullable.
-int? returnNonNull() => 1;
+int returnNonNull() => 1;
 
 /// Function that becomes asynchronous.
 int becomesAsync() => 1;
@@ -143,6 +167,9 @@ mixin Greeter {
 
   /// Mixin method that is removed.
   void goodbye() {}
+
+  /// New mixin method.
+  void hi() {}
 }
 
 /// Second mixin.
@@ -218,10 +245,16 @@ abstract class GainsAbstract {
 }
 
 /// Abstract class that becomes concrete.
-abstract class BecomesConcrete {}
+class BecomesConcrete {}
 
 /// Class that stays.
 class Widget {
+  /// New field.
+  int freshField = 0;
+
+  /// New static.
+  static const int freshStatic = 1;
+
   /// Constant that stays.
   static const int limit = 10;
 
@@ -317,6 +350,9 @@ class Widget {
   /// Creates it.
   Widget();
 
+  /// New constructor.
+  Widget.fresh();
+
   /// Named constructor that is removed.
   Widget.removed();
 
@@ -374,6 +410,9 @@ enum Kind {
 
 /// Enum whose values are reordered.
 enum Order {
+  /// Zero.
+  zero,
+
   /// One.
   one,
 
@@ -440,10 +479,11 @@ class Additive {
   /// Method that gains an optional parameter.
   void gain(int a) {}
 
-  /// Method whose documentation changes only.
+  /// Method whose documentation changes, now far longer than before.
   void docOnly() {}
 
   /// Method that is deprecated later.
+  @Deprecated('Use something else.')
   void deprecateMe() {}
 
   /// Private-by-name method that is renamed.
