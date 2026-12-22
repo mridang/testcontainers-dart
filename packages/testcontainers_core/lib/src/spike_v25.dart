@@ -7,91 +7,94 @@ class F25Parent {}
 /// A service.
 class F25Svc {
   /// Renames a named parameter.
-  void renameNamed({required int alpha}) {}
+  void renameNamed({required int beta}) {}
   /// Adds a required named parameter.
-  void addNamed({required int a}) {}
+  void addNamed({required int a, required int c}) {}
   /// Renames a method.
-  void oldM() {}
+  void newM() {}
   /// Removes a positional.
-  void rmPos(int a, int b) {}
+  void rmPos(int a) {}
   /// Adds an optional named.
-  void addOpt(int a) {}
+  void addOpt(int a, {int? b}) {}
   /// Adds a required positional.
-  void addReqPos(int a) {}
+  void addReqPos(int a, int b) {}
   /// Nullable param.
-  void nullP(int? a) {}
+  void nullP(int a) {}
   /// Nullable return.
-  int retN() => 0;
+  int? retN() => 0;
   /// Default.
-  void def({int a = 1}) {}
+  void def({int a = 2}) {}
   /// Getter to method.
-  int get gm => 0;
+  int gm() => 0;
   /// Static.
-  void st() {}
+  static void st() {}
   /// Deprecated.
+  @Deprecated('use other')
   void dep() {}
-  /// Original.
+  /// A much longer description.
   void docOnly() {}
 }
 
 /// A mixin.
-mixin F25On {}
+mixin F25On on F25Parent {}
 
 /// A mixin off.
-mixin F25Off on F25Parent {}
+mixin F25Off {}
 
 /// A class.
-class F25Abs {}
+abstract class F25Abs {}
 
 /// A final class.
-class F25Mod {}
+final class F25Mod {}
 
 /// A sealed class.
-class F25Sealed {}
+sealed class F25Sealed {}
 
 /// An enum.
-enum F25Enum { a }
+enum F25Enum { a, b }
 
 /// An enum removed.
-enum F25EnumRm { a, b }
+enum F25EnumRm { a }
 
 /// A const class.
 class F25Const {
   /// Creates.
-  const F25Const();
+  F25Const();
 }
 
 /// A field class.
 class F25Field {
   /// A.
-  final int a = 0;
+  int a = 0;
   /// B.
-  int b = 0;
+  final int b = 0;
 }
 
 /// An abstract class.
 abstract class F25AbsM {
   /// One.
   void one();
+  /// Two.
+  void two();
 }
 
 /// A generic.
-class F25Gen<T> {}
+class F25Gen<T extends num> {}
 
 /// A generic relaxed.
-class F25GenR<T extends num> {}
+class F25GenR<T> {}
 
 /// A typedef.
-typedef F25Def = int Function(int);
+typedef F25Def = int Function(String);
 
 /// A top-level function.
-int f25Top(int a) => 0;
+num f25Top(int a) => 0;
 
 /// A top-level const.
-const int f25Const = 1;
+const int f25Const = 2;
 
 /// Extends.
-class F25Sub extends F25Parent {}
+class F25Sub {}
 
 /// Implements.
-class F25Impl implements F25Parent {}
+class F25Impl {}
