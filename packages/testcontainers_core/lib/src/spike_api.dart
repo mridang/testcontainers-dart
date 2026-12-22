@@ -5,7 +5,7 @@ const int stays = 1;
 const int removedConst = 2;
 
 /// Constant whose value changes.
-const String changedConst = 'one';
+const String changedConst = 'two';
 
 /// Variable that is removed.
 int removedVar = 3;
@@ -229,16 +229,16 @@ class Widget {
   static const int oldLimit = 5;
 
   /// Constant whose value changes.
-  static const int mode = 1;
+  static const int mode = 2;
 
   /// Static method that is removed.
   static void staticGone() {}
 
   /// Static method that becomes an instance method.
-  static void toInstance() {}
+  void toInstance() {}
 
   /// Instance method that becomes static.
-  void toStatic() {}
+  static void toStatic() {}
 
   /// Static variable whose type changes.
   static int staticVar = 1;
@@ -250,22 +250,22 @@ class Widget {
   int changedField = 0;
 
   /// Field that becomes final.
-  int becomesFinal = 0;
+  final int becomesFinal = 0;
 
   /// Final field that becomes mutable.
-  final int becomesMutable = 0;
+  int becomesMutable = 0;
 
   /// Field that becomes late.
   int? maybe;
 
   /// Field that becomes nullable.
-  int nonNull = 0;
+  int? nonNull = 0;
 
   /// Nullable field that becomes non-nullable.
-  int? nullable;
+  int nullable = 0;
 
   /// Field that becomes private.
-  int toPrivate = 0;
+  int _toPrivate = 0;
 
   /// Getter that is removed.
   int get removedGetter => 1;
@@ -279,7 +279,7 @@ class Widget {
   set both(int v) {}
 
   /// Field converted to a getter.
-  int fieldToGetter = 0;
+  int get fieldToGetter => 0;
 
   /// Getter whose type changes.
   int get typedGetter => 1;
@@ -294,16 +294,13 @@ class Widget {
   int operator [](int index) => index;
 
   /// Method that is renamed.
-  void oldMethod() {}
-
-  /// Method that moves to the superclass-like mixin.
-  void moved() {}
+  void newMethod() {}
 
   /// Method that gains a required parameter.
   void addRequired(int a) {}
 
   /// Method whose named parameter is removed.
-  void dropNamed({int flag = 1}) {}
+  void dropNamed() {}
 
   /// Method whose return changes.
   int returns() => 1;
@@ -312,7 +309,7 @@ class Widget {
   int async1() => 1;
 
   /// Method that becomes private.
-  void makePrivate() {}
+  void _makePrivate() {}
 
   /// Creates it.
   Widget();
