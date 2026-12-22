@@ -1,7 +1,3 @@
 
 
-/// Class that moves behind a re-export.
-class W23Moved {
-  /// Stays.
-  int stays() => 1;
-}
+export 'spike_w23_m1_impl.dart';

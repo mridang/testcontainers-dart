@@ -8,7 +8,7 @@ typedef W23Callback = void Function(int a);
 /// Class whose parameter annotation moves to an alias.
 class W23UsesAlias {
   /// Takes a function.
-  void run(void Function(int a) f) {}
+  void run(W23Callback f) {}
 }
 
 
@@ -16,6 +16,9 @@ class W23UsesAlias {
 extension W23Ext on String {
   /// Stays.
   int get stays => 1;
+
+  /// Gained.
+  int get gained => 2;
 }
 
 
@@ -25,14 +28,17 @@ enum W23Mode {
   fast,
 
   /// Slow.
-  slow,
+  slow;
+
+  /// Gained.
+  bool get isFast => this == fast;
 }
 
 
 /// Class whose constructor gains an optional named parameter.
 class W23Ctor {
   /// Builds it.
-  W23Ctor(int a);
+  W23Ctor(int a, {int b = 0});
 }
 
 
@@ -40,6 +46,9 @@ class W23Ctor {
 class W23Factory {
   /// Builds it.
   W23Factory();
+
+  /// Gained.
+  factory W23Factory.shared() => W23Factory();
 }
 
 
@@ -49,38 +58,41 @@ class W23ConstCtor {
   final int v;
 
   /// Builds it.
-  W23ConstCtor(this.v);
+  const W23ConstCtor(this.v);
 }
 
 
 /// Final class that becomes a plain class.
-final class W23WasFinal {
+class W23WasFinal {
   /// Stays.
   void stays() {}
 }
 
 
 /// Class whose type parameter bound is loosened.
-class W23Bound<T extends num> {
+class W23Bound<T extends Object> {
   /// The value.
   T? v;
 }
 
 
 /// Parent that gains a method.
-class W23MoveUpParent {}
-
-/// Child that loses a method to its parent.
-class W23MoveUpChild extends W23MoveUpParent {
+class W23MoveUpParent {
   /// Moved up.
   int moved() => 1;
 }
+
+/// Child that loses a method to its parent.
+class W23MoveUpChild extends W23MoveUpParent {}
 
 
 /// Abstract class that gains a concrete method.
 abstract class W23AbsGains {
   /// Stays.
   int stays();
+
+  /// Gained.
+  int gained() => 1;
 }
 
 
