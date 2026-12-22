@@ -118,33 +118,33 @@ class V21NbAccessors {
 void v21Placeholder() {}
 
 /// Function whose parameter narrows.
-void v21BParamNarrow(num a) {}
+void v21BParamNarrow(int a) {}
 
 /// Function whose return type becomes nullable.
-int v21BRetWiden() => 1;
+int? v21BRetWiden() => 1;
 
 /// Class whose field type changes.
 class V21BField {
   /// Field.
-  int f = 0;
+  String f = '';
 }
 
 /// Class that becomes abstract.
-class V21BAbs {}
+abstract class V21BAbs {}
 
 /// Class whose constructor gains a required parameter.
 class V21BReqCtor {
   /// Constructor.
-  V21BReqCtor();
+  V21BReqCtor({required int a});
 }
 
 /// Function that loses an optional positional parameter.
-void v21BDropPos(int a, [int b = 0]) {}
+void v21BDropPos(int a) {}
 
 /// Class whose method becomes static.
 class V21BStatic {
   /// Method.
-  void instToStatic() {}
+  static void instToStatic() {}
 }
 
 /// Enum that loses a value.
@@ -153,10 +153,7 @@ enum V21BEnum {
   a,
 
   /// B.
-  b,
-
-  /// C.
-  c
+  b
 }
 
 /// First base.
@@ -166,7 +163,7 @@ class V21BBaseOne {}
 class V21BBaseTwo {}
 
 /// Class whose superclass changes.
-class V21BSuper extends V21BBaseOne {}
+class V21BSuper extends V21BBaseTwo {}
 
 /// Interface with a method.
 abstract class V21BIface {
@@ -175,61 +172,58 @@ abstract class V21BIface {
 }
 
 /// Class that stops implementing an interface.
-class V21BImpl implements V21BIface {
-  @override
+class V21BImpl {
+  /// Method.
   void im() {}
 }
 
 /// Class that loses a getter.
 class V21BGetter {
-  /// Getter that goes.
-  int get gone => 1;
-
   /// Stays.
   int get stays => 1;
 }
 
 /// Function type whose parameter type changes.
-typedef V21BTypedef = int Function(int a);
+typedef V21BTypedef = int Function(String a);
 
 /// Class that gains a type parameter.
-class V21BGen<T> {}
+class V21BGen<T, U> {}
 
 /// Class whose bound is tightened.
-class V21BBound<T extends num> {}
+class V21BBound<T extends int> {}
 
 /// Class whose field becomes final.
 class V21BFinal {
   /// Field.
-  int f = 0;
+  final int f = 0;
 }
 
 /// Function that loses a named parameter.
-void v21BNamedDrop({int a = 0, int b = 0}) {}
+void v21BNamedDrop({int a = 0}) {}
 
 /// Function whose named parameter is renamed.
-void v21BNamedRen({int a = 0}) {}
+void v21BNamedRen({int z = 0}) {}
 
 /// Class whose constructor becomes private.
 class V21BPrivCtor {
   /// Constructor.
-  V21BPrivCtor();
+  V21BPrivCtor._();
 }
 
 /// Constant that stops being const.
-const int v21BConst = 1;
+final int v21BConst = 1;
 
 /// Function that stops being async.
-Future<int> v21BFut() async => 1;
+int v21BFut() => 1;
 
 /// Extension type whose representation changes.
-extension type V21BExtT(int v) {}
+extension type V21BExtT(String v) {}
 
 /// Function whose nullable parameter becomes non-null.
-void v21BNullParam(int? a) {}
+void v21BNullParam(int a) {}
 
 /// Function whose return type becomes void.
-int v21BToVoid() => 1;
+void v21BToVoid() {}
 
 /// Function whose positional parameter becomes named.
-void v21BPosToNamed(int a, int b) {}
+void v21BPosToNamed(int a, {required int b}) {}
