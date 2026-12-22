@@ -1,5 +1,7 @@
+import 'dart:async';
+
 /// Mixin restricted to a class.
-mixin NbOn on NbBaseA {}
+mixin NbOn on NbBaseB {}
 
 /// First base.
 class NbBaseA {}
@@ -8,48 +10,46 @@ class NbBaseA {}
 class NbBaseB {}
 
 /// Alias whose target changes.
-typedef NbAlias = List<int>;
+typedef NbAlias = List<String>;
 
 /// Generic base.
 class NbGen<T> {}
 
 /// Class whose generic superclass argument changes.
-class NbGenChild extends NbGen<int> {}
+class NbGenChild extends NbGen<String> {}
 
 /// Generic interface.
 abstract class NbCmp<T> {}
 
 /// Class whose generic interface argument changes.
-abstract class NbCmpImpl implements NbCmp<int> {}
+abstract class NbCmpImpl implements NbCmp<String> {}
 
 /// Class with a static constant whose type changes.
 class NbStatics {
   /// Constant.
-  static const int sc = 1;
+  static const String sc = 'a';
 
   /// Field that becomes static.
-  int becomesStatic = 0;
+  static int becomesStatic = 0;
 
   /// Static method that loses a parameter.
-  static void sm(int a, int b) {}
+  static void sm(int a) {}
 
   /// Method that becomes a getter.
-  int asGetter() => 1;
+  int get asGetter => 1;
 
   /// Concrete method that becomes abstract.
   void concrete() {}
 
   /// Index-assignment operator that is removed.
-  void operator []=(int i, int v) {}
-
   /// Method whose type parameter bound tightens.
-  U conv<U>(U x) => x;
+  U conv<U extends num>(U x) => x;
 
   /// Method whose return widens.
-  List<int> widenRet() => [];
+  Iterable<int> widenRet() => [];
 
   /// Method returning a future that becomes FutureOr.
-  Future<int> futureRet() async => 1;
+  FutureOr<int> futureRet() => 1;
 
   /// Method whose parameter becomes a function type.
   void takes(int cb) {}
