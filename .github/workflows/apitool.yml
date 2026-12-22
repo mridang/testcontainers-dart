@@ -1,0 +1,28 @@
+name: API tool
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  apitool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: head
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Install
+        run: dart pub global activate dart_apitool
+      - name: Diff
+        run: |
+          for d in base head; do (cd $d/packages/testcontainers_core && dart pub get >/dev/null 2>&1 || dart pub get); done
+          dart pub global run dart_apitool:main diff --old base/packages/testcontainers_core --new head/packages/testcontainers_core --report-format cli --no-analyze-platform-compatibility 2>&1 || dart pub global run dart_apitool:main diff --old base/packages/testcontainers_core --new head/packages/testcontainers_core 2>&1 | tee /dev/stderr
