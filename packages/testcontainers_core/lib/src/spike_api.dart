@@ -1,5 +1,5 @@
 /// Constant that stays.
-const int stays = 1;
+final int stays = 1;
 
 /// Constant that is removed.
 const int removedConst = 2;
@@ -35,7 +35,7 @@ void optToReq(int a, [int b = 1]) {}
 void reqToOpt(int a, int b) {}
 
 /// Function whose default changes.
-void defaultChanges([int a = 1]) {}
+void defaultChanges({int a = 1}) {}
 
 /// Function that gains an optional parameter.
 void gainOptional(int a) {}
@@ -104,7 +104,7 @@ typedef RemovedTypedef = void Function();
 typedef ChangedTypedef = int Function(int a);
 
 /// Typedef that stays.
-typedef StaysTypedef = void Function();
+typedef StaysTypedef<T> = void Function();
 
 /// Class that is removed.
 class RemovedClass {
@@ -179,7 +179,10 @@ abstract class Contract {
 }
 
 /// Class whose superclass changes.
-class Child extends Base {}
+class Child extends Base {
+  /// Added.
+  void added() {}
+}
 
 /// Class whose mixin is removed.
 class Mixed with Greeter, Walker {}
@@ -223,7 +226,7 @@ abstract class BecomesConcrete {}
 /// Class that stays.
 class Widget {
   /// Constant that stays.
-  static const int limit = 10;
+  static final int limit = 10;
 
   /// Constant that is removed.
   static const int oldLimit = 5;
@@ -282,7 +285,7 @@ class Widget {
   int fieldToGetter = 0;
 
   /// Getter whose type changes.
-  int get typedGetter => 1;
+  int typedGetter() => 1;
 
   /// Method that is removed.
   void removeMe() {}
@@ -343,7 +346,7 @@ class Constant {
 }
 
 /// Generic class whose type parameters change.
-class Box<T> {
+class Box<T extends Object> {
   /// Value.
   T? value;
 
@@ -427,10 +430,12 @@ extension type Id(int value) {
 }
 
 /// Extension type that gains an implements clause later.
-extension type Name(String value) {}
+extension type Name(String value) implements String {}
 
 /// Class with a callable and toString change.
 class Callable {
+  Callable._();
+
   /// Call operator that is removed.
   void call() {}
 }
@@ -447,7 +452,7 @@ class Additive {
   void deprecateMe() {}
 
   /// Private-by-name method that is renamed.
-  void _private() {}
+  void _other() {}
 
   /// Method that gains a default.
   void relax(int a, int b) {}
