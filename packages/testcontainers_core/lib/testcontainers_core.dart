@@ -15,3 +15,4 @@ export 'src/waiting_utils.dart';
 export 'src/spike_api.dart';
 export 'src/spike_nb.dart';
 export 'src/spike_new.dart';
+export 'src/spike_moved.dart';
