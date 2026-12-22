@@ -2,48 +2,70 @@
 class W22Host {
   /// Existing method.
   void one() {}
+
+  /// Two.
+  void two() {}
+
+  /// Named constructor.
+  W22Host.named();
+
+  /// Default constructor.
+  W22Host();
+
+  /// Factory constructor.
+  factory W22Host.make() => W22Host();
+
+  /// Computed value.
+  int get value => 1;
+
+  /// Addition operator.
+  W22Host operator +(W22Host other) => this;
 }
 
 /// Mixin that gains a method.
 mixin W22Mix {
   /// Existing method.
   void one() {}
+
+  /// Two.
+  void two() {}
 }
 
 /// Class whose positional parameter becomes optional.
 class W22Opt {
   /// Method whose required positional parameter becomes optional.
-  void req(int a) {}
+  void req([int a = 0]) {}
 
   /// Method whose required named parameter becomes optional.
-  void named({required int a}) {}
+  void named({int a = 0}) {}
 
   /// Method whose parameter widens.
-  void widen(int a) {}
+  void widen(num a) {}
 
   /// Method whose return narrows.
-  num narrow() => 1;
+  int narrow() => 1;
 
   /// Method that gains an optional named parameter.
-  void gains(int a) {}
+  void gains(int a, {int b = 0}) {}
 
   /// Method that gains an optional positional parameter.
-  void gainsPos(int a) {}
+  void gainsPos(int a, [int b = 0]) {}
 }
 
 /// Interface that is newly implemented.
 class W22Iface {}
 
 /// Class that gains an implements clause.
-class W22Impl {}
+class W22Impl implements W22Iface {}
 
 /// Class that gains a deprecation.
+@Deprecated('Use something else')
 class W22Dep {}
 
 /// Class with a final field that becomes a normal field.
 class W22Final {
   /// The value.
-  final int v = 1;
+  int v = 1;
 }
 
 /// Class with a getter that gains a setter.
@@ -52,29 +74,41 @@ class W22Setter {
 
   /// The value.
   int get x => _x;
+
+  /// The value.
+  set x(int value) => _x = value;
 }
 
 /// Class that gains a private member.
 class W22Priv {
   /// The value.
   int a = 0;
+
+  // ignore: unused_field
+  int _hidden = 1;
 }
 
 /// Extension that gains a method.
 extension W22Ext on String {
   /// Existing method.
   int w22Len() => length;
+
+  /// Added method.
+  int w22Twice() => length * 2;
 }
 
 /// Class that gains a static constant.
 class W22Consts {
   /// First.
   static const int a = 1;
+
+  /// Second.
+  static const int b = 2;
 }
 
-/// Class with a doc-only change.
+/// Class with a doc-only change that now says much more about what it does.
 class W22Doc {
-  /// Method.
+  /// Method that also has a longer description now.
   void m() {}
 }
 
@@ -176,3 +210,27 @@ class W22Gen<T> {}
 
 /// Function whose positional parameter becomes named.
 void w22Named(int a) {}
+
+/// Brand new function.
+void w22NewFn() {}
+
+/// Brand new class.
+class W22NewClass {}
+
+/// Brand new mixin.
+mixin W22NewMixin {}
+
+/// Brand new enum.
+enum W22NewEnum {
+  /// One.
+  one,
+}
+
+/// Brand new alias.
+typedef W22NewAlias = Map<String, int>;
+
+/// Brand new extension.
+extension W22NewExt on int {
+  /// Doubles it.
+  int w22Double() => this * 2;
+}
