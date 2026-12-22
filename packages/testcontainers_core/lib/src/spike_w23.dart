@@ -86,14 +86,12 @@ abstract class W23AbsGains {
 
 /// Class whose private member is renamed.
 class W23Private {
-  int _hidden = 1;
+  int _concealed = 1;
 
   /// Stays.
-  int stays() => _hidden;
+  int stays() => _concealed;
 }
 
-
-class _W23Hidden {}
 
 /// Function that stays.
 int w23HiddenUser() => 1;
@@ -101,39 +99,44 @@ int w23HiddenUser() => 1;
 
 /// Class whose members are reordered.
 class W23Order {
-  /// First.
-  int first() => 1;
+  /// Third.
+  static const int third = 3;
 
   /// Second.
   int second() => 2;
 
-  /// Third.
-  static const int third = 3;
+  /// First.
+  int first() => 1;
 }
 
 
 /// Class that gains a static constant.
 class W23GainsConst {
+  /// Gained.
+  static const int limit = 5;
+
   /// Stays.
   int stays() => 1;
 }
 
 
-/// Class with a documentation-only change.
+/// Class with a documentation-only change, described at more length.
 class W23DocOnly {
-  /// Old description.
+  /// New description.
+  ///
+  /// It now has a second paragraph.
   void run() {}
 }
 
 
-int _w23HelperOld() => 1;
+int _w23HelperNew() => 1;
 
 /// Function that stays.
-int w23HelperUser() => _w23HelperOld();
+int w23HelperUser() => _w23HelperNew();
 
 
 /// Base class that becomes a plain class.
-base class W23WasBase {
+class W23WasBase {
   /// Stays.
   void stays() {}
 }
@@ -142,7 +145,7 @@ base class W23WasBase {
 /// Class whose method parameter is widened to a supertype.
 class W23WidenParam {
   /// Runs.
-  int run(List<int> a) => a.length;
+  int run(Iterable<int> a) => a.length;
 }
 
 
@@ -150,6 +153,9 @@ class W23WidenParam {
 class W23GainsOperator {
   /// The value.
   final int v = 1;
+
+  /// Gained.
+  int operator +(int other) => v + other;
 }
 
 
@@ -273,4 +279,25 @@ class W23PosToNamed {
 class W23StaticToInstance {
   /// Makes one.
   static int make() => 1;
+}
+
+
+/// Extension type that is new.
+extension type W23NewExtType(int v) {
+  /// Doubles it.
+  int get doubled => v * 2;
+}
+
+
+/// Constant that is new.
+const int w23NewConstant = 1;
+
+
+/// Function that is new.
+int w23NewFunction() => 1;
+
+/// Class that is new.
+class W23NewClass {
+  /// Value.
+  int get value => 1;
 }
