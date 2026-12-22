@@ -17,3 +17,6 @@ dartdoc:
     - unknown-file
     - unknown-macro
     - unresolved-doc-reference
+  linkToSource:
+    root: '../..'
+    uriTemplate: 'https://github.com/mridang/testcontainers-dart/blob/REVPLACEHOLDER/%f%#L%l%'
