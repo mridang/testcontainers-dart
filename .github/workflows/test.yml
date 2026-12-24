@@ -34,7 +34,6 @@ jobs:
       - name: Install Dependencies
         run: |
           dart pub global activate melos
-          dart pub global activate junitreport
           dart pub global activate coverage
           echo "$PUB_CACHE/bin" >> "$GITHUB_PATH"
           "$PUB_CACHE/bin/melos" bootstrap
@@ -46,5 +45,5 @@ jobs:
         if: always()
         uses: mridang/action-test-reporter@v3
         with:
-          results-path: 'packages/**/.out/junit.xml'
+          results-path: 'packages/**/.out/test-results.json'
           coverage-path: 'packages/**/.out/lcov.info'
