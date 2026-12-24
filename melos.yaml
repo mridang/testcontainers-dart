@@ -20,7 +20,6 @@ scripts:
         --reporter expanded \
         --file-reporter "json:.out/test-results.json"
       TEST_EXIT=$?
-      tojunit < .out/test-results.json > .out/junit.xml || true
       format_coverage \
         --lcov \
         --in=.out/coverage \
@@ -28,7 +27,7 @@ scripts:
         --packages=.dart_tool/package_config.json \
         --report-on=lib || true
       exit $TEST_EXIT
-    description: Run all tests and emit .out/junit.xml + .out/lcov.info per package.
+    description: Run all tests and emit .out/test-results.json + .out/lcov.info per package.
   test:unit:
     exec: dart test --tags unit
     description: Run unit tests only (no Docker required).
