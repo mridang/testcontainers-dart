@@ -1,0 +1,3 @@
+void main() {
+  int value = 'not an int';
+}
